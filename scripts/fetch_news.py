@@ -34,10 +34,11 @@ HEADERS = {
 MAX_ARTICLES_TOTAL = 18
 CHINA_DAILY_LIST_URL = "https://language.chinadaily.com.cn/news_bilingual/"
 BBC_RSS_FEEDS = [
-    ("BBC Learning / Education", "https://feeds.bbci.co.uk/news/education/rss.xml"),
+    ("BBC Education", "https://feeds.bbci.co.uk/news/education/rss.xml"),
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+    ("BBC Science & Environment", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
+    ("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
 ]
-
 
 def make_id(prefix: str, url: str) -> str:
     digest = hashlib.md5(url.encode("utf-8")).hexdigest()[:8]
@@ -230,6 +231,7 @@ def fetch_bbc_articles(limit: int = 3) -> List[Dict]:
                 if parsed:
                     parsed["paragraphs"] = optional_llm_translate_paragraphs(parsed["paragraphs"])
                     articles.append(parsed)
+                    break
                 time.sleep(0.8)
         except Exception as exc:
             print(f"[WARN] Failed to fetch BBC RSS {feed_url}: {exc}")
@@ -303,7 +305,7 @@ def load_existing() -> List[Dict]:
 def main() -> None:
     existing = load_existing()
     fresh_cd = fetch_china_daily_bilingual(limit=3)
-    fresh_bbc = fetch_bbc_articles(limit=3)
+    fresh_bbc = fetch_bbc_articles(limit=len(BBC_RSS_FEEDS))
 
     print(f"[INFO] Fetched {len(fresh_cd)} China Daily + {len(fresh_bbc)} BBC articles.")
 
