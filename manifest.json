@@ -1,0 +1,18 @@
+{
+  "name": "DailyRead · 英语精读与翻译",
+  "short_name": "DailyRead",
+  "description": "个人平板英语精读与划词翻译 PWA，每日自动同步 China Daily 双语与 BBC 英文新闻。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F3EFEA",
+  "theme_color": "#1E6B52",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

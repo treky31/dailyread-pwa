@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1E6B52" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <title>DailyRead · 平板英语精读与翻译 PWA</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
+
+    :root {
+      --bg-app: #F3EFEA;
+      --bg-surface: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFEAE2;
+      --text-primary: #1F2421;
+      --text-secondary: #565F5A;
+      --text-muted: #7C857F;
+      --border-color: #E4DDD3;
+      --accent: #1E6B52;
+      --accent-soft: #E5F2EC;
+      --accent-hover: #165440;
+      --highlight-bg: rgba(30, 107, 82, 0.14);
+      --highlight-border: rgba(30, 107, 82, 0.45);
+    }
+
+    body[data-theme="sage"] {
+      --bg-app: #E2ECE4;
+      --bg-surface: #EDF4EE;
+      --bg-card: #F5FAF6;
+      --bg-subtle: #DCE8DE;
+      --text-primary: #1C2B21;
+      --text-secondary: #485E4F;
+      --text-muted: #6C8273;
+      --border-color: #CFE0D3;
+      --accent: #1B6B4F;
+      --accent-soft: #D7ECDF;
+      --accent-hover: #13523C;
+      --highlight-bg: rgba(27, 107, 79, 0.16);
+      --highlight-border: rgba(27, 107, 79, 0.45);
+    }
+
+    body[data-theme="dark"] {
+      --bg-app: #111418;
+      --bg-surface: #171B20;
+      --bg-card: #1E242B;
+      --bg-subtle: #252C35;
+      --text-primary: #E8ECEF;
+      --text-secondary: #A7B1BC;
+      --text-muted: #7B8694;
+      --border-color: #2C343F;
+      --accent: #3FB98C;
+      --accent-soft: rgba(63, 185, 140, 0.14);
+      --accent-hover: #52CFA0;
+      --highlight-bg: rgba(63, 185, 140, 0.22);
+      --highlight-border: rgba(63, 185, 140, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      margin: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .en-reading {
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+      user-select: text;
+      -webkit-user-select: text;
+      letter-spacing: 0.005em;
+    }
+
+    .en-reading::selection,
+    .en-reading *::selection {
+      background-color: var(--highlight-bg);
+      color: inherit;
+    }
+
+    .word-token {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0 1px;
+      transition: background-color 0.12s ease;
+    }
+
+    .word-token:hover,
+    .word-token.active-word {
+      background-color: var(--highlight-bg);
+    }
+
+    .word-token.is-key {
+      border-bottom: 1.5px dashed var(--highlight-border);
+    }
+
+    .surface-bg { background-color: var(--bg-surface); }
+    .card-bg { background-color: var(--bg-card); }
+    .subtle-bg { background-color: var(--bg-subtle); }
+    .text-main { color: var(--text-primary); }
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+    .border-theme { border-color: var(--border-color); }
+    .accent-bg { background-color: var(--accent); color: #ffffff; }
+    .accent-bg:hover { background-color: var(--accent-hover); }
+    .accent-soft { background-color: var(--accent-soft); color: var(--accent); }
+    .accent-text { color: var(--accent); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 999px; }
+
+    #translatePopover {
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    #selectionActionBar {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+  </style>
+</head>
+<body data-theme="paper" class="min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 surface-bg border-b border-theme px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toggleSidebarBtn" type="button" class="p-2 rounded-lg hover:opacity-80 subtle-bg text-main lg:hidden" aria-label="切换文章列表" title="文章列表">
+        <i data-lucide="panel-left" class="w-5 h-5"></i>
+      </button>
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-lg accent-bg flex items-center justify-center shrink-0 font-bold text-sm">
+          DR
+        </div>
+        <div class="truncate">
+          <span class="font-semibold text-base tracking-tight text-main">DailyRead</span>
+          <span class="hidden sm:inline text-xs text-mut ml-1.5">平板英语精读 · PWA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reading Mode Switcher (Center) -->
+    <div class="hidden md:flex items-center subtle-bg p-1 rounded-xl border border-theme text-xs font-medium" role="tablist" aria-label="阅读模式">
+      <button type="button" data-mode="en" class="mode-btn px-3 py-1.5 rounded-lg transition-all">纯英精读</button>
+      <button type="button" data-mode="bilingual" class="mode-btn px-3 py-1.5 rounded-lg transition-all">双语对照</button>
+      <button type="button" data-mode="practice" class="mode-btn px-3 py-1.5 rounded-lg transition-all">盲译练习</button>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button id="fontMinusBtn" type="button" class="hidden sm:inline-flex px-2 py-1.5 rounded-lg subtle-bg text-xs font-semibold text-main hover:opacity-80" title="缩小字号">A-</button>
+      <button id="fontPlusBtn" type="button" class="hidden sm:inline-flex px-2 py-1.5 rounded-lg subtle-bg text-xs font-semibold text-main hover:opacity-80" title="放大字号">A+</button>
+
+      <button id="cycleThemeBtn" type="button" class="p-2 rounded-lg subtle-bg text-main hover:opacity-80" title="切换护眼主题">
+        <i data-lucide="sun" class="w-4 h-4"></i>
+      </button>
+
+      <button id="openImportBtn" type="button" class="p-2 sm:px-3 sm:py-1.5 rounded-lg subtle-bg text-main hover:opacity-80 flex items-center gap-1.5 text-xs font-medium" title="导入自定义文章">
+        <i data-lucide="plus-circle" class="w-4 h-4 accent-text"></i>
+        <span class="hidden sm:inline">导入文章</span>
+      </button>
+
+      <button id="toggleVocabBtn" type="button" class="relative p-2 sm:px-3 sm:py-1.5 rounded-lg accent-soft hover:opacity-90 flex items-center gap-1.5 text-xs font-semibold" title="打开生词本">
+        <i data-lucide="bookmark" class="w-4 h-4"></i>
+        <span class="hidden sm:inline">生词本</span>
+        <span id="vocabCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full accent-bg text-[11px] leading-none">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile / Narrow Tablet Mode Bar -->
+  <div class="md:hidden surface-bg border-b border-theme px-3 py-2 flex items-center justify-between gap-2">
+    <div class="flex items-center subtle-bg p-0.5 rounded-lg border border-theme text-xs font-medium flex-1">
+      <button type="button" data-mode="en" class="mode-btn flex-1 py-1.5 rounded-md text-center transition-all">纯英精读</button>
+      <button type="button" data-mode="bilingual" class="mode-btn flex-1 py-1.5 rounded-md text-center transition-all">双语对照</button>
+      <button type="button" data-mode="practice" class="mode-btn flex-1 py-1.5 rounded-md text-center transition-all">盲译练习</button>
+    </div>
+    <div class="flex items-center gap-1 shrink-0">
+      <button id="mobileFontMinus" type="button" class="px-2 py-1.5 rounded-md subtle-bg text-xs font-semibold text-main">A-</button>
+      <button id="mobileFontPlus" type="button" class="px-2 py-1.5 rounded-md subtle-bg text-xs font-semibold text-main">A+</button>
+    </div>
+  </div>
+
+  <!-- Main 3-Column Tablet Layout -->
+  <div class="flex-1 flex relative max-w-[1520px] w-full mx-auto">
+
+    <!-- Mobile Backdrop -->
+    <div id="drawerBackdrop" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar: Daily Feed List -->
+    <aside id="articleSidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-80 max-w-[85vw] surface-bg border-r border-theme flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 lg:h-[calc(100vh-3.5rem)] lg:sticky lg:top-14">
+      <div class="p-4 border-b border-theme">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-sm font-semibold text-main">今日更新 · 订阅源</h2>
+            <p class="text-xs text-mut mt-0.5" id="feedUpdatedAt">正在同步最新文章…</p>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="refreshFeedBtn" type="button" class="p-1.5 rounded-lg subtle-bg text-sec hover:text-main" title="刷新今日文章">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
+            <button id="closeSidebarBtn" type="button" class="p-1.5 rounded-lg subtle-bg lg:hidden text-main" aria-label="关闭列表">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Source Filter Pills -->
+        <div class="flex flex-wrap gap-1.5" id="sourceFilterGroup">
+          <button type="button" data-source="all" class="source-pill px-2.5 py-1 rounded-full text-xs font-medium transition-colors">全部</button>
+          <button type="button" data-source="China Daily" class="source-pill px-2.5 py-1 rounded-full text-xs font-medium transition-colors">China Daily</button>
+          <button type="button" data-source="BBC Learning English" class="source-pill px-2.5 py-1 rounded-full text-xs font-medium transition-colors">BBC</button>
+          <button type="button" data-source="The Guardian Style" class="source-pill px-2.5 py-1 rounded-full text-xs font-medium transition-colors">进阶外刊</button>
+        </div>
+      </div>
+
+      <!-- Article Cards -->
+      <div id="articleList" class="flex-1 overflow-y-auto p-3 space-y-2.5"></div>
+
+      <!-- Bottom Quick Status -->
+      <div class="p-3 border-t border-theme text-xs text-mut flex items-center justify-between">
+        <span class="flex items-center gap-1.5" id="engineStatusLabel">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          全词点译 + 划句翻译就绪
+        </span>
+        <button id="openSettingsBtn" type="button" class="accent-text font-medium hover:underline">翻译引擎设置</button>
+      </div>
+    </aside>
+
+    <!-- Center Reading Canvas -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-6 sm:py-8 pb-24">
+      <div class="max-w-3xl mx-auto mb-4 px-3.5 py-2 rounded-xl accent-soft text-xs flex items-center gap-2">
+        <i data-lucide="hand" class="w-4 h-4 shrink-0"></i>
+        <span><strong>已升级全词查译：</strong>轻点文中<strong>任意英文单词</strong>即可即时翻译；<strong>长按拖选多个词或句子</strong>时，底部会出现悬浮翻译按钮（不与平板系统菜单冲突）。</span>
+      </div>
+
+      <!-- Article Container -->
+      <article id="articleContainer" class="max-w-3xl mx-auto card-bg border border-theme rounded-2xl p-5 sm:p-9 shadow-sm">
+        <!-- Populated by JS -->
+      </article>
+    </main>
+
+    <!-- Right Sidebar: Vocabulary Notebook -->
+    <aside id="vocabDrawer" class="fixed lg:static inset-y-0 right-0 z-40 w-80 max-w-[88vw] surface-bg border-l border-theme flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-200 lg:h-[calc(100vh-3.5rem)] lg:sticky lg:top-14">
+      <div class="p-4 border-b border-theme flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-semibold text-main">我的生词与句型本</h2>
+          <p class="text-xs text-mut mt-0.5">自动保留原句语境，本地持久化保存</p>
+        </div>
+        <button id="closeVocabBtn" type="button" class="p-1.5 rounded-lg subtle-bg lg:hidden text-main" aria-label="关闭生词本">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="px-4 py-2.5 border-b border-theme flex items-center justify-between gap-2 text-xs">
+        <span id="vocabSummaryText" class="text-sec">共 0 条记录</span>
+        <div class="flex items-center gap-2">
+          <button id="copyVocabBtn" type="button" class="accent-text hover:underline font-medium">复制 Markdown</button>
+          <button id="clearVocabBtn" type="button" class="text-mut hover:text-red-500">清空</button>
+        </div>
+      </div>
+
+      <div id="vocabList" class="flex-1 overflow-y-auto p-3 space-y-2.5"></div>
+    </aside>
+  </div>
+
+  <!-- Tablet-Friendly Bottom Floating Bar when Text is Selected -->
+  <div id="selectionActionBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-3.5 py-2.5 rounded-2xl card-bg border border-emerald-600/40 max-w-[calc(100vw-24px)]">
+    <span id="selectionPreviewText" class="text-xs text-sec max-w-[160px] sm:max-w-[260px] truncate font-medium">已选中文本</span>
+    <button id="translateSelectedBtn" type="button" class="px-3.5 py-1.5 rounded-xl accent-bg text-xs font-semibold flex items-center gap-1.5 shrink-0">
+      <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+      <span>翻译选中内容</span>
+    </button>
+    <button id="speakSelectedBtn" type="button" class="p-1.5 rounded-xl subtle-bg text-main shrink-0" title="朗读选中内容">
+      <i data-lucide="volume-2" class="w-4 h-4"></i>
+    </button>
+    <button id="clearSelectionBarBtn" type="button" class="p-1.5 rounded-xl subtle-bg text-mut hover:text-main shrink-0" title="关闭">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- Floating Selection Translation Popover -->
+  <div id="translatePopover" class="fixed z-50 hidden w-[350px] max-w-[calc(100vw-24px)] card-bg border border-theme rounded-2xl p-4">
+    <div class="flex items-start justify-between gap-2 mb-2">
+      <div class="min-w-0">
+        <span id="popoverBadge" class="inline-block px-2 py-0.5 rounded-md accent-soft text-[11px] font-semibold mb-1">划词解析</span>
+        <h3 id="popoverSourceText" class="en-reading font-semibold text-base text-main break-words leading-snug"></h3>
+        <p id="popoverPhonetic" class="text-xs text-mut mt-0.5 hidden"></p>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="popoverSpeakBtn" type="button" class="p-1.5 rounded-lg subtle-bg text-main hover:opacity-80" title="朗读发音">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <button id="popoverCloseBtn" type="button" class="p-1.5 rounded-lg subtle-bg text-mut hover:text-main" title="关闭">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="popoverTranslation" class="text-sm text-main leading-relaxed py-2 border-y border-theme my-2 whitespace-pre-wrap max-h-48 overflow-y-auto"></div>
+    <p id="popoverNote" class="text-xs text-sec leading-relaxed mb-3 hidden whitespace-pre-wrap"></p>
+
+    <div class="flex items-center justify-between gap-2">
+      <span id="popoverEngineTag" class="text-[11px] text-mut">在线翻译</span>
+      <button id="popoverSaveBtn" type="button" class="px-3 py-1.5 rounded-lg accent-bg text-xs font-medium flex items-center gap-1.5">
+        <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+        <span>加入生词本</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal: Import Custom Article -->
+  <div id="importModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="card-bg border border-theme rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
+        <h3 class="font-semibold text-base text-main">导入自定义英文文章</h3>
+        <button id="closeImportModalBtn" type="button" class="p-1.5 rounded-lg subtle-bg text-main">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-3.5">
+        <p class="text-xs text-sec">除每日自动同步的新闻外，你也可以随时粘贴外刊或练习材料进行全词点译与盲译。</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-sec mb-1" for="customTitleInput">英文标题</label>
+            <input id="customTitleInput" type="text" placeholder="例如：How Sleep Helps Memory" class="w-full px-3 py-2 rounded-lg subtle-bg border border-theme text-sm text-main focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-sec mb-1" for="customSourceInput">来源标签</label>
+            <select id="customSourceInput" class="w-full px-3 py-2 rounded-lg subtle-bg border border-theme text-sm text-main focus:outline-none">
+              <option value="China Daily">China Daily</option>
+              <option value="BBC Learning English">BBC Learning English</option>
+              <option value="The Guardian Style">进阶外刊</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-sec mb-1" for="customEnInput">英文正文（空行分段）</label>
+          <textarea id="customEnInput" rows="4" placeholder="Paste English paragraphs here..." class="w-full px-3 py-2 rounded-lg subtle-bg border border-theme text-sm text-main focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-sec mb-1" for="customZhInput">参考中文译文（可选，空行分段与英文对应）</label>
+          <textarea id="customZhInput" rows="3" placeholder="可选：粘贴对应中文译文..." class="w-full px-3 py-2 rounded-lg subtle-bg border border-theme text-sm text-main focus:outline-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="submitCustomArticleBtn" type="button" class="px-4 py-2 rounded-lg accent-bg text-sm font-medium">添加到列表并阅读</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Translation Engine Settings -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="card-bg border border-theme rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
+        <h3 class="font-semibold text-base text-main">翻译引擎与朗读设置</h3>
+        <button id="closeSettingsModalBtn" type="button" class="p-1.5 rounded-lg subtle-bg text-main">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-sec mb-2">划词/划句翻译引擎</label>
+          <div class="space-y-2">
+            <label class="flex items-start gap-2.5 p-3 rounded-xl subtle-bg border border-theme cursor-pointer">
+              <input type="radio" name="engineMode" value="online" class="mt-0.5 accent-emerald-700" checked />
+              <div>
+                <div class="font-medium text-main text-xs">免费在线实时翻译（MyMemory + 实时英英音标词典）</div>
+                <div class="text-xs text-mut mt-0.5">零配置开箱即用，支持任意英文单词与整句实时翻译。</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl subtle-bg border border-theme cursor-pointer">
+              <input type="radio" name="engineMode" value="llm" class="mt-0.5 accent-emerald-700" />
+              <div>
+                <div class="font-medium text-main text-xs">自定义 AI 大模型（OpenAI 兼容，适合长难句精讲）</div>
+                <div class="text-xs text-mut mt-0.5">可填 DeepSeek / 通义千问 / Kimi / Gemini 兼容接口，Key 仅存本地。</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl subtle-bg border border-theme cursor-pointer">
+              <input type="radio" name="engineMode" value="local" class="mt-0.5 accent-emerald-700" />
+              <div>
+                <div class="font-medium text-main text-xs">仅使用离线词典与双语段落匹配</div>
+                <div class="text-xs text-mut mt-0.5">完全不发网络请求，适合无网环境阅读。</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Custom LLM Config Box -->
+        <div id="llmConfigBox" class="hidden p-3.5 rounded-xl subtle-bg border border-theme space-y-2.5">
+          <div>
+            <label class="block text-xs font-medium text-sec mb-1" for="llmBaseUrlInput">API Base URL</label>
+            <input id="llmBaseUrlInput" type="text" placeholder="https://api.deepseek.com/v1" class="w-full px-3 py-1.5 rounded-lg card-bg border border-theme text-xs text-main focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-sec mb-1" for="llmModelInput">模型名称</label>
+              <input id="llmModelInput" type="text" placeholder="deepseek-chat" class="w-full px-3 py-1.5 rounded-lg card-bg border border-theme text-xs text-main focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-sec mb-1" for="llmApiKeyInput">API Key（仅存本机）</label>
+              <input id="llmApiKeyInput" type="password" placeholder="sk-..." class="w-full px-3 py-1.5 rounded-lg card-bg border border-theme text-xs text-main focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-sec mb-1.5" for="speechAccentSelect">朗读口音</label>
+          <select id="speechAccentSelect" class="w-full px-3 py-2 rounded-lg subtle-bg border border-theme text-xs text-main">
+            <option value="en-GB">英式发音 (BBC / en-GB)</option>
+            <option value="en-US">美式发音 (en-US)</option>
+          </select>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="saveSettingsBtn" type="button" class="px-4 py-2 rounded-lg accent-bg text-xs font-medium">保存设置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-neutral-900 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    const FALLBACK_ARTICLES = [
+      {
+        id: "cd-001",
+        source: "China Daily",
+        category: "双语新闻 · 科技与教育",
+        level: "B1-B2",
+        date: "2026-12-01",
+        readTime: "4 分钟",
+        title: "AI Study Tools Reshape How Students Build Reading Habits",
+        titleZh: "人工智能学习工具正在重塑学生的阅读习惯",
+        summary: "越来越多的学习者借助轻量化双语阅读工具，在真实新闻语境中积累词汇与地道表达。",
+        url: "https://language.chinadaily.com.cn/news_bilingual/",
+        paragraphs: [
+          {
+            en: "Across universities and self-study communities, a quiet shift is underway in how learners approach foreign-language reading. Rather than memorizing isolated word lists, more readers are turning to bite-sized bilingual news every morning.",
+            zh: "在高校和自学群体中，学习者对待外语阅读的方式正悄然发生转变。相比死记硬背孤立的单词表，越来越多读者选择每天早晨阅读精简的双语新闻。"
+          },
+          {
+            en: "Educators point out that reading authentic articles helps learners grasp subtle nuances that standard textbooks often miss. When an unfamiliar phrase appears in a real story, the surrounding context acts as a natural memory anchor.",
+            zh: "教育工作者指出，阅读原汁原味的文章有助于学习者把握传统教材常忽略的细微差别。当陌生短语出现在真实报道中时，上下文语境本身就是天然的记忆锚点。"
+          }
+        ]
+      }
+    ];
+
+    const BUILTIN_DICT = {
+      "underway": { phonetic: "/ˌʌndəˈweɪ/", pos: "adj.", zh: "正在进行中的", note: "常用于 be underway 结构，新闻高频词。" },
+      "isolated": { phonetic: "/ˈaɪsəleɪtɪd/", pos: "adj.", zh: "孤立的；单独的", note: "isolated word lists 指脱离语境的孤立单词表。" },
+      "bite-sized": { phonetic: "/ˈbaɪt saɪzd/", pos: "adj.", zh: "精简的；一口大小的", note: "形容内容短小精悍、易于消化吸收。" },
+      "authentic": { phonetic: "/ɔːˈθentɪk/", pos: "adj.", zh: "真实的；原汁原味的", note: "authentic articles 常指外媒原版文章。" },
+      "nuances": { phonetic: "/ˈnjuːɑːnsɪz/", pos: "n.", zh: "细微的差别；微妙的语感", note: "常与 subtle 搭配构成 subtle nuances。" },
+      "friction": { phonetic: "/ˈfrɪkʃn/", pos: "n.", zh: "阻力；摩擦", note: "lower the friction 意为降低门槛/减少阻碍。" },
+      "catalyst": { phonetic: "/ˈkætəlɪst/", pos: "n.", zh: "催化剂；促进因素", note: "比喻加速变化的人或事物。" },
+      "self-sustaining": { phonetic: "/ˌself səˈsteɪnɪŋ/", pos: "adj.", zh: "自我维持的；自给自足的", note: "环保与生态报道高频复合形容词。" },
+      "tangible": { phonetic: "/ˈtændʒəbl/", pos: "adj.", zh: "切实的；有形的", note: "tangible action 实实在在的行动。" }
+    };
+
+    const THEMES = ["paper", "sage", "dark"];
+    const THEME_LABELS = { paper: "日间纸感", sage: "护眼浅绿", dark: "夜间深色" };
+    const translationCache = new Map();
+
+    const state = {
+      articles: [...FALLBACK_ARTICLES],
+      updatedAt: "",
+      activeArticleId: FALLBACK_ARTICLES[0].id,
+      sourceFilter: "all",
+      mode: "en",
+      fontSize: 19,
+      theme: "paper",
+      engineMode: "online",
+      llmBaseUrl: "https://api.deepseek.com/v1",
+      llmModel: "deepseek-chat",
+      llmApiKey: "",
+      speechAccent: "en-GB",
+      vocab: [],
+      practiceInputs: {},
+      practiceRevealed: {},
+      currentPopoverData: null,
+      pendingSelection: null // { text, rect, context, pIdx }
+    };
+
+    function loadSavedState() {
+      try {
+        const savedVocab = localStorage.getItem("dailyread_vocab_v1");
+        if (savedVocab) state.vocab = JSON.parse(savedVocab);
+        const savedPrefs = localStorage.getItem("dailyread_prefs_v1");
+        if (savedPrefs) {
+          const p = JSON.parse(savedPrefs);
+          if (p.theme && THEMES.includes(p.theme)) state.theme = p.theme;
+          if (p.fontSize) state.fontSize = Math.min(26, Math.max(15, p.fontSize));
+          if (p.engineMode) state.engineMode = p.engineMode;
+          if (p.speechAccent) state.speechAccent = p.speechAccent;
+          if (p.llmBaseUrl) state.llmBaseUrl = p.llmBaseUrl;
+          if (p.llmModel) state.llmModel = p.llmModel;
+          if (p.llmApiKey) state.llmApiKey = p.llmApiKey;
+        }
+      } catch (e) {}
+    }
+
+    function getCustomArticles() {
+      try {
+        const raw = localStorage.getItem("dailyread_custom_articles_v1");
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomArticles() {
+      try {
+        const customOnly = state.articles.filter(a => a.id.startsWith("custom-"));
+        localStorage.setItem("dailyread_custom_articles_v1", JSON.stringify(customOnly));
+      } catch (e) {}
+    }
+
+    function saveVocab() {
+      try { localStorage.setItem("dailyread_vocab_v1", JSON.stringify(state.vocab)); } catch (e) {}
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem("dailyread_prefs_v1", JSON.stringify({
+          theme: state.theme,
+          fontSize: state.fontSize,
+          engineMode: state.engineMode,
+          speechAccent: state.speechAccent,
+          llmBaseUrl: state.llmBaseUrl,
+          llmModel: state.llmModel,
+          llmApiKey: state.llmApiKey
+        }));
+      } catch (e) {}
+    }
+
+    async function loadDailyFeed(showFeedback = false) {
+      const custom = getCustomArticles();
+      try {
+        const res = await fetch(`./data/articles.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Feed fetch failed");
+        const payload = await res.json();
+        const remoteList = Array.isArray(payload.articles) ? payload.articles : [];
+        if (remoteList.length) {
+          state.articles = [...custom, ...remoteList];
+          state.updatedAt = payload.updatedAt || "";
+          if (!state.articles.some(a => a.id === state.activeArticleId)) {
+            state.activeArticleId = state.articles[0].id;
+          }
+          renderArticleList();
+          renderActiveArticle();
+          if (showFeedback) showToast(`已同步最新 ${remoteList.length} 篇文章`);
+          return;
+        }
+      } catch (e) {
+        state.articles = [...custom, ...FALLBACK_ARTICLES];
+        if (showFeedback) showToast("当前使用本地示例文章");
+      }
+      renderArticleList();
+      renderActiveArticle();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("opacity-0"), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function speakEnglish(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("当前浏览器不支持语音朗读");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = state.speechAccent || "en-GB";
+        utter.rate = 0.94;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast("语音朗读启动失败");
+      }
+    }
+
+    // Wrap EVERY English word in a clickable span so tapping ANY word translates immediately
+    function tokenizeEnglishParagraph(text) {
+      const escaped = escapeHtml(text);
+      return escaped.replace(/([A-Za-z]+(?:[-’'][A-Za-z]+)*)/g, (word) => {
+        const lower = word.toLowerCase();
+        const isKey = Object.prototype.hasOwnProperty.call(BUILTIN_DICT, lower);
+        return `<span class="word-token${isKey ? " is-key" : ""}">${word}</span>`;
+      });
+    }
+
+    function applyTheme() {
+      document.body.setAttribute("data-theme", state.theme);
+      const btn = document.getElementById("cycleThemeBtn");
+      const iconName = state.theme === "dark" ? "moon" : state.theme === "sage" ? "leaf" : "sun";
+      btn.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i>`;
+      btn.title = `当前主题：${THEME_LABELS[state.theme]}（点击切换）`;
+      lucide.createIcons();
+    }
+
+    function renderEngineStatus() {
+      const label = document.getElementById("engineStatusLabel");
+      const text = state.engineMode === "llm"
+        ? "AI 大模型精讲已启用"
+        : state.engineMode === "online"
+        ? "全词在线翻译就绪"
+        : "离线词典模式";
+      label.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>${text}`;
+    }
+
+    function renderModeButtons() {
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        btn.classList.toggle("accent-bg", active);
+        btn.classList.toggle("shadow-sm", active);
+        btn.classList.toggle("text-sec", !active);
+      });
+    }
+
+    function renderSourceFilters() {
+      document.querySelectorAll(".source-pill").forEach(btn => {
+        const active = btn.dataset.source === state.sourceFilter;
+        btn.classList.toggle("accent-bg", active);
+        btn.classList.toggle("subtle-bg", !active);
+        btn.classList.toggle("text-sec", !active);
+      });
+    }
+
+    function renderArticleList() {
+      const container = document.getElementById("articleList");
+      const filtered = state.sourceFilter === "all"
+        ? state.articles
+        : state.articles.filter(a => a.source === state.sourceFilter);
+
+      document.getElementById("feedUpdatedAt").textContent = state.updatedAt
+        ? `更新于 ${state.updatedAt} · 共 ${state.articles.length} 篇`
+        : `共 ${state.articles.length} 篇精读文章`;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-mut">该订阅源暂无文章</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(article => {
+        const isActive = article.id === state.activeArticleId;
+        return `
+          <button type="button" data-article-id="${article.id}" class="article-item w-full text-left p-3.5 rounded-xl border transition-all ${
+            isActive
+              ? "card-bg border-emerald-600/60 shadow-sm ring-1 ring-emerald-600/20"
+              : "border-transparent hover:border-theme subtle-bg/60"
+          }">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${isActive ? "accent-soft" : "subtle-bg text-sec"}">${escapeHtml(article.source)}</span>
+              <span class="text-[11px] text-mut">${escapeHtml(article.level || "B1-B2")} · ${escapeHtml(article.readTime || "4 分钟")}</span>
+            </div>
+            <h3 class="en-reading font-semibold text-sm text-main leading-snug line-clamp-2">${escapeHtml(article.title)}</h3>
+            <p class="text-xs text-sec mt-1 line-clamp-1">${escapeHtml(article.titleZh || article.summary || "")}</p>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".article-item").forEach(el => {
+        el.addEventListener("click", () => {
+          state.activeArticleId = el.dataset.articleId;
+          hidePopover();
+          hideSelectionBar();
+          renderArticleList();
+          renderActiveArticle();
+          closeMobileDrawers();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderActiveArticle() {
+      const article = state.articles.find(a => a.id === state.activeArticleId) || state.articles[0];
+      if (!article) return;
+
+      const container = document.getElementById("articleContainer");
+      const paragraphsHtml = (article.paragraphs || []).map((p, idx) => {
+        const key = `${article.id}-${idx}`;
+        const userTrans = state.practiceInputs[key] || "";
+        const isRevealed = Boolean(state.practiceRevealed[key]);
+
+        let extraBlock = "";
+        if (state.mode === "bilingual") {
+          extraBlock = `
+            <div class="mt-2.5 pl-3.5 border-l-2 border-emerald-600/40 text-sec text-sm sm:text-[15px] leading-relaxed">
+              ${escapeHtml(p.zh || "（本段暂无预设中文译文，点击右侧「译」图标可立即翻译整段）")}
+            </div>
+          `;
+        } else if (state.mode === "practice") {
+          extraBlock = `
+            <div class="mt-3 p-3.5 rounded-xl subtle-bg border border-theme space-y-2.5">
+              <div class="flex items-center justify-between text-xs text-sec">
+                <span class="font-medium">第 ${idx + 1} 段 · 你的中文试译</span>
+                <button type="button" data-reveal-key="${key}" class="reveal-ref-btn accent-text font-semibold hover:underline">
+                  ${isRevealed ? "隐藏参考译文" : "对比参考译文"}
+                </button>
+              </div>
+              <textarea data-practice-key="${key}" rows="2" placeholder="试着用自己的话翻译这一段，再点右上角对比参考译文..." class="practice-textarea w-full px-3 py-2 rounded-lg card-bg border border-theme text-sm text-main focus:outline-none leading-relaxed">${escapeHtml(userTrans)}</textarea>
+              ${isRevealed ? `
+                <div class="p-3 rounded-lg card-bg border border-emerald-600/30 text-sm leading-relaxed">
+                  <div class="text-[11px] font-semibold accent-text mb-1">参考译文</div>
+                  <div class="text-main">${escapeHtml(p.zh || "本段暂无预设参考译文，可点击本段右侧「译」图标即时翻译。")}</div>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="paragraph-block mb-6 last:mb-0" data-p-idx="${idx}">
+            <div class="flex items-start gap-2">
+              <p class="en-reading text-main flex-1 leading-[1.85]" style="font-size: ${state.fontSize}px;">
+                ${tokenizeEnglishParagraph(p.en)}
+              </p>
+              <div class="flex flex-col gap-1.5 shrink-0 mt-1.5">
+                <button type="button" data-speak-idx="${idx}" class="speak-para-btn p-1.5 rounded-lg subtle-bg text-mut hover:text-main" title="朗读本段英文">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-trans-idx="${idx}" class="trans-para-btn p-1.5 rounded-lg subtle-bg text-mut hover:text-main" title="翻译本段英文">
+                  <i data-lucide="languages" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+            ${extraBlock}
+          </div>
+        `;
+      }).join("");
+
+      const sourceLinkHtml = article.url
+        ? `<a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="accent-text hover:underline ml-2">查看原文 ↗</a>`
+        : "";
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 text-xs mb-3">
+          <span class="px-2.5 py-1 rounded-full accent-soft font-semibold">${escapeHtml(article.source)}</span>
+          <span class="px-2.5 py-1 rounded-full subtle-bg text-sec">${escapeHtml(article.category || "每日精读")}</span>
+          <span class="text-mut ml-auto">${escapeHtml(article.date || "")} · 难度 ${escapeHtml(article.level || "B1-B2")}${sourceLinkHtml}</span>
+        </div>
+
+        <h1 class="en-reading text-2xl sm:text-3xl font-semibold text-main leading-tight mb-2">
+          ${escapeHtml(article.title)}
+        </h1>
+        ${article.titleZh ? `<p class="text-sm sm:text-base text-sec mb-6">${escapeHtml(article.titleZh)}</p>` : `<div class="mb-6"></div>`}
+
+        <div class="border-t border-theme pt-6" id="readingBody">
+          ${paragraphsHtml}
+        </div>
+      `;
+
+      // Bind paragraph speak buttons
+      container.querySelectorAll(".speak-para-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const para = article.paragraphs[Number(btn.dataset.speakIdx)];
+          if (para) speakEnglish(para.en);
+        });
+      });
+
+      // Bind paragraph one-tap translate buttons
+      container.querySelectorAll(".trans-para-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.dataset.transIdx);
+          const para = article.paragraphs[idx];
+          if (!para) return;
+          hideSelectionBar();
+          openTranslationPopover(para.en, btn.getBoundingClientRect(), para.en, idx);
+        });
+      });
+
+      // Event delegation: tap ANY English word in the article to translate immediately
+      const readingBody = document.getElementById("readingBody");
+      readingBody.addEventListener("click", (e) => {
+        const wordEl = e.target.closest(".word-token");
+        if (!wordEl) return;
+
+        // If the user just dragged to select multiple words, let selection bar handle it
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed && sel.toString().trim().includes(" ")) {
+          return;
+        }
+
+        e.stopPropagation();
+        document.querySelectorAll(".word-token.active-word").forEach(el => el.classList.remove("active-word"));
+        wordEl.classList.add("active-word");
+
+        const pBlock = wordEl.closest(".paragraph-block");
+        const pIdx = pBlock ? Number(pBlock.dataset.pIdx) : 0;
+        const contextSentence = article.paragraphs[pIdx]?.en || "";
+        hideSelectionBar();
+        openTranslationPopover(wordEl.textContent.trim(), wordEl.getBoundingClientRect(), contextSentence, pIdx);
+      });
+
+      // Bind practice inputs
+      container.querySelectorAll(".practice-textarea").forEach(ta => {
+        ta.addEventListener("input", () => {
+          state.practiceInputs[ta.dataset.practiceKey] = ta.value;
+        });
+      });
+      container.querySelectorAll(".reveal-ref-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.revealKey;
+          state.practiceRevealed[key] = !state.practiceRevealed[key];
+          renderActiveArticle();
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderVocabList() {
+      const listEl = document.getElementById("vocabList");
+      document.getElementById("vocabCountBadge").textContent = String(state.vocab.length);
+      document.getElementById("vocabSummaryText").textContent = `共 ${state.vocab.length} 条记录`;
+
+      if (!state.vocab.length) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="w-10 h-10 rounded-full subtle-bg mx-auto flex items-center justify-center text-mut mb-3">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-medium text-sec mb-1">生词本还是空的</p>
+            <p class="text-xs text-mut leading-relaxed">轻点文中任意单词或长按拖选句子，点击「加入生词本」就会自动保存在这里。</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      listEl.innerHTML = state.vocab.map(item => `
+        <div class="card-bg border border-theme rounded-xl p-3 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="en-reading font-semibold text-sm text-main leading-snug break-words">${escapeHtml(item.text)}</div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-speak-vocab="${escapeHtml(item.text)}" class="vocab-speak-btn p-1 rounded-md subtle-bg text-sec hover:text-main" title="朗读">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" data-del-vocab="${item.id}" class="vocab-del-btn p-1 rounded-md subtle-bg text-mut hover:text-red-500" title="移除">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+          <div class="text-xs text-main leading-relaxed">${escapeHtml(item.translation)}</div>
+          ${item.context ? `<div class="text-[11px] text-mut italic line-clamp-2 pt-1 border-t border-theme">“${escapeHtml(item.context)}”</div>` : ""}
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll(".vocab-speak-btn").forEach(btn => {
+        btn.addEventListener("click", () => speakEnglish(btn.dataset.speakVocab));
+      });
+      listEl.querySelectorAll(".vocab-del-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.vocab = state.vocab.filter(v => v.id !== btn.dataset.delVocab);
+          saveVocab();
+          renderVocabList();
+          showToast("已从生词本移除");
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function lookupLocalTranslation(selectedText, pIdx) {
+      const clean = selectedText.trim().replace(/^[“"'(\s]+|[”"').,;:!?\s]+$/g, "");
+      const lower = clean.toLowerCase();
+
+      if (BUILTIN_DICT[lower]) {
+        const entry = BUILTIN_DICT[lower];
+        return {
+          type: clean.includes(" ") ? "短语搭配" : "词汇解析",
+          phonetic: [entry.phonetic, entry.pos].filter(Boolean).join("  "),
+          translation: entry.zh,
+          note: entry.note,
+          engine: "内置精读词典"
+        };
+      }
+
+      const words = lower.split(/\s+/);
+      const article = state.articles.find(a => a.id === state.activeArticleId);
+      const para = article?.paragraphs[pIdx];
+      if (para && para.zh && words.length >= 6) {
+        if (lower.length >= para.en.length * 0.75) {
+          return {
+            type: "整段参考译文",
+            phonetic: "",
+            translation: para.zh.trim(),
+            note: "已直接匹配该段双语参考译文。",
+            engine: "双语语境引擎"
+          };
+        }
+        const enSents = para.en.match(/[^.!?]+[.!?]+/g) || [para.en];
+        const zhSents = para.zh.match(/[^。！？]+[。！？]+/g) || [para.zh];
+        const matchedIdx = enSents.findIndex(s => s.toLowerCase().includes(lower.slice(0, Math.min(24, lower.length))));
+        if (matchedIdx !== -1 && zhSents[matchedIdx]) {
+          return {
+            type: "双语语境对照",
+            phonetic: "",
+            translation: zhSents[matchedIdx].trim(),
+            note: "已匹配当前双语新闻参考译文。",
+            engine: "双语语境引擎"
+          };
+        }
+      }
+      return null;
+    }
+
+    async function fetchWordPhonetic(word) {
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const first = Array.isArray(data) ? data[0] : null;
+        if (!first) return null;
+        const phonetic = first.phonetic || (first.phonetics || []).find(p => p.text)?.text || "";
+        const meaning = first.meanings?.[0];
+        const pos = meaning?.partOfSpeech || "";
+        const def = meaning?.definitions?.[0]?.definition || "";
+        return {
+          phonetic: [phonetic, pos].filter(Boolean).join("  "),
+          enDef: def
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function fetchOnlineTranslation(text) {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|zh-CN`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Network error");
+      const data = await res.json();
+      const translated = data?.responseData?.translatedText;
+      if (!translated) throw new Error("Empty result");
+      return translated;
+    }
+
+    async function fetchLlmTranslation(text, contextSentence) {
+      if (!state.llmApiKey || !state.llmBaseUrl) {
+        throw new Error("未配置大模型 API Key");
+      }
+      const endpoint = `${state.llmBaseUrl.replace(/\/$/, "")}/chat/completions`;
+      const prompt = `请结合以下英文新闻语境，精准翻译选中的内容并给出简明语法/用法点拨。
+选中内容：${text}
+所在原句：${contextSentence}
+请严格按以下两行格式回复（不要多余客套）：
+译文：<自然地道的中文翻译>
+解析：<1-2句简明词组用法或长难句结构提示>`;
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${state.llmApiKey}`
+        },
+        body: JSON.stringify({
+          model: state.llmModel || "deepseek-chat",
+          messages: [{ role: "user", content: prompt }],
+          temperature: 0.2
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const reply = data?.choices?.[0]?.message?.content?.trim() || "";
+      const transMatch = reply.match(/译文[:：]\s*(.+)/);
+      const noteMatch = reply.match(/解析[:：]\s*([\s\S]+)/);
+      return {
+        translation: transMatch ? transMatch[1].trim() : reply,
+        note: noteMatch ? noteMatch[1].trim() : ""
+      };
+    }
+
+    async function openTranslationPopover(selectedText, rect, contextSentence, pIdx) {
+      const popover = document.getElementById("translatePopover");
+      const badgeEl = document.getElementById("popoverBadge");
+      const srcEl = document.getElementById("popoverSourceText");
+      const phoneticEl = document.getElementById("popoverPhonetic");
+      const transEl = document.getElementById("popoverTranslation");
+      const noteEl = document.getElementById("popoverNote");
+      const engineEl = document.getElementById("popoverEngineTag");
+
+      const cleanText = selectedText.trim();
+      const isSingleWord = /^[A-Za-z-]+$/.test(cleanText);
+
+      srcEl.textContent = cleanText.length > 180 ? cleanText.slice(0, 180) + "…" : cleanText;
+      badgeEl.textContent = isSingleWord ? "点词查译" : "划句翻译";
+      phoneticEl.classList.add("hidden");
+      noteEl.classList.add("hidden");
+      transEl.textContent = "正在翻译…";
+
+      popover.classList.remove("hidden");
+      const popW = Math.min(350, window.innerWidth - 24);
+      const popH = 240;
+      let left = Math.max(12, Math.min((rect?.left ?? window.innerWidth / 2) + ((rect?.width ?? 0) / 2) - popW / 2, window.innerWidth - popW - 12));
+      let top = (rect?.bottom ?? window.innerHeight / 2) + 10;
+      if (top + popH > window.innerHeight - 16) {
+        top = Math.max(64, (rect?.top ?? window.innerHeight / 2) - popH - 10);
+      }
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+
+      const cacheKey = `${state.engineMode}::${cleanText.toLowerCase()}`;
+      let result = translationCache.get(cacheKey) || null;
+
+      if (!result) {
+        const localHit = lookupLocalTranslation(cleanText, pIdx);
+        result = localHit;
+
+        if (state.engineMode === "llm") {
+          try {
+            const llmRes = await fetchLlmTranslation(cleanText, contextSentence);
+            result = {
+              type: isSingleWord ? "AI 单词精讲" : "AI 划句精讲",
+              phonetic: localHit?.phonetic || "",
+              translation: llmRes.translation,
+              note: llmRes.note,
+              engine: state.llmModel || "自定义 AI"
+            };
+          } catch (e) {
+            if (!result) {
+              result = {
+                type: "AI 请求失败",
+                phonetic: "",
+                translation: `大模型接口调用失败（${e.message}），请检查设置。`,
+                note: "可在左下角「翻译引擎设置」切回免费在线翻译。",
+                engine: "错误回退"
+              };
+            }
+          }
+        } else if (state.engineMode === "online" && !localHit) {
+          try {
+            const [onlineZh, dictInfo] = await Promise.all([
+              fetchOnlineTranslation(cleanText),
+              isSingleWord ? fetchWordPhonetic(cleanText.toLowerCase()) : Promise.resolve(null)
+            ]);
+            result = {
+              type: isSingleWord ? "在线单词释义" : "在线划句翻译",
+              phonetic: dictInfo?.phonetic || "",
+              translation: onlineZh,
+              note: dictInfo?.enDef ? `英英释义：${dictInfo.enDef}` : "由 MyMemory 在线接口实时翻译。",
+              engine: "MyMemory 在线"
+            };
+          } catch (e) {
+            result = {
+              type: "网络提示",
+              phonetic: "",
+              translation: "在线翻译接口暂时无法连接，请检查平板网络或在「翻译引擎设置」中配置国内可直连的大模型（如 DeepSeek / 通义千问）。",
+              note: "",
+              engine: "离线回退"
+            };
+          }
+        } else if (!result) {
+          result = {
+            type: "未收录词条",
+            phonetic: "",
+            translation: "当前为纯离线模式且内置词典未收录该词，请在左下角「翻译引擎设置」中切换为「免费在线实时翻译」或「自定义 AI 大模型」。",
+            note: "",
+            engine: "离线词典"
+          };
+        }
+
+        if (result && result.engine !== "网络提示" && result.engine !== "错误回退") {
+          translationCache.set(cacheKey, result);
+        }
+      }
+
+      badgeEl.textContent = result.type;
+      if (result.phonetic) {
+        phoneticEl.textContent = result.phonetic;
+        phoneticEl.classList.remove("hidden");
+      }
+      transEl.textContent = result.translation;
+      if (result.note) {
+        noteEl.textContent = result.note;
+        noteEl.classList.remove("hidden");
+      }
+      engineEl.textContent = result.engine;
+
+      state.currentPopoverData = {
+        text: cleanText,
+        translation: result.translation,
+        context: contextSentence
+      };
+      lucide.createIcons();
+    }
+
+    function hidePopover() {
+      document.getElementById("translatePopover").classList.add("hidden");
+      document.querySelectorAll(".word-token.active-word").forEach(el => el.classList.remove("active-word"));
+    }
+
+    function showSelectionBar(selData) {
+      state.pendingSelection = selData;
+      const bar = document.getElementById("selectionActionBar");
+      const preview = document.getElementById("selectionPreviewText");
+      const wordCount = selData.text.split(/\s+/).length;
+      preview.textContent = wordCount > 1 ? `已选 ${wordCount} 词：${selData.text}` : selData.text;
+      bar.classList.remove("hidden");
+      bar.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function hideSelectionBar() {
+      state.pendingSelection = null;
+      const bar = document.getElementById("selectionActionBar");
+      bar.classList.add("hidden");
+      bar.classList.remove("flex");
+    }
+
+    // Reliable cross-device selection watcher (fixes Android/HarmonyOS long-press drag!)
+    let selectionDebounce = null;
+    function onSelectionChanged() {
+      clearTimeout(selectionDebounce);
+      selectionDebounce = setTimeout(() => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) {
+          hideSelectionBar();
+          return;
+        }
+        const text = sel.toString().trim().replace(/\s+/g, " ");
+        if (text.length < 2) {
+          hideSelectionBar();
+          return;
+        }
+
+        const readingBody = document.getElementById("readingBody");
+        if (!readingBody || !readingBody.contains(sel.anchorNode)) {
+          hideSelectionBar();
+          return;
+        }
+
+        const range = sel.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        const anchorEl = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+        const pBlock = anchorEl?.closest(".paragraph-block");
+        const pIdx = pBlock ? Number(pBlock.dataset.pIdx) : 0;
+        const article = state.articles.find(a => a.id === state.activeArticleId);
+        const contextSentence = article?.paragraphs[pIdx]?.en || "";
+
+        showSelectionBar({ text, rect, context: contextSentence, pIdx });
+      }, 280);
+    }
+
+    function closeMobileDrawers() {
+      document.getElementById("articleSidebar").classList.add("-translate-x-full");
+      document.getElementById("vocabDrawer").classList.add("translate-x-full");
+      document.getElementById("drawerBackdrop").classList.add("hidden");
+    }
+
+    function updateLlmBoxVisibility() {
+      const checked = document.querySelector('input[name="engineMode"]:checked')?.value;
+      document.getElementById("llmConfigBox").classList.toggle("hidden", checked !== "llm");
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          renderModeButtons();
+          renderActiveArticle();
+        });
+      });
+
+      document.querySelectorAll(".source-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.sourceFilter = btn.dataset.source;
+          renderSourceFilters();
+          renderArticleList();
+        });
+      });
+
+      document.getElementById("refreshFeedBtn").addEventListener("click", () => loadDailyFeed(true));
+
+      const adjustFont = (delta) => {
+        state.fontSize = Math.min(26, Math.max(15, state.fontSize + delta));
+        savePrefs();
+        renderActiveArticle();
+        showToast(`阅读字号已调整为 ${state.fontSize}px`);
+      };
+      document.getElementById("fontMinusBtn").addEventListener("click", () => adjustFont(-1));
+      document.getElementById("fontPlusBtn").addEventListener("click", () => adjustFont(1));
+      document.getElementById("mobileFontMinus").addEventListener("click", () => adjustFont(-1));
+      document.getElementById("mobileFontPlus").addEventListener("click", () => adjustFont(1));
+
+      document.getElementById("cycleThemeBtn").addEventListener("click", () => {
+        state.theme = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
+        savePrefs();
+        applyTheme();
+        showToast(`已切换为「${THEME_LABELS[state.theme]}」`);
+      });
+
+      document.getElementById("toggleSidebarBtn").addEventListener("click", () => {
+        document.getElementById("articleSidebar").classList.remove("-translate-x-full");
+        document.getElementById("drawerBackdrop").classList.remove("hidden");
+      });
+      document.getElementById("closeSidebarBtn").addEventListener("click", closeMobileDrawers);
+      document.getElementById("toggleVocabBtn").addEventListener("click", () => {
+        const drawer = document.getElementById("vocabDrawer");
+        if (window.innerWidth < 1024) {
+          drawer.classList.remove("translate-x-full");
+          document.getElementById("drawerBackdrop").classList.remove("hidden");
+        } else {
+          drawer.classList.toggle("lg:hidden");
+        }
+      });
+      document.getElementById("closeVocabBtn").addEventListener("click", closeMobileDrawers);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeMobileDrawers);
+
+      // Selection bar buttons
+      document.getElementById("translateSelectedBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!state.pendingSelection) return;
+        const { text, rect, context, pIdx } = state.pendingSelection;
+        hideSelectionBar();
+        try { window.getSelection()?.removeAllRanges(); } catch (err) {}
+        openTranslationPopover(text, rect, context, pIdx);
+      });
+      document.getElementById("speakSelectedBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (state.pendingSelection?.text) speakEnglish(state.pendingSelection.text);
+      });
+      document.getElementById("clearSelectionBarBtn").addEventListener("click", () => {
+        hideSelectionBar();
+        try { window.getSelection()?.removeAllRanges(); } catch (err) {}
+      });
+
+      // Popover actions
+      document.getElementById("popoverCloseBtn").addEventListener("click", hidePopover);
+      document.getElementById("popoverSpeakBtn").addEventListener("click", () => {
+        if (state.currentPopoverData?.text) speakEnglish(state.currentPopoverData.text);
+      });
+      document.getElementById("popoverSaveBtn").addEventListener("click", () => {
+        if (!state.currentPopoverData) return;
+        if (state.vocab.some(v => v.text.toLowerCase() === state.currentPopoverData.text.toLowerCase())) {
+          showToast("生词本中已存在该条目");
+          return;
+        }
+        state.vocab.unshift({
+          id: "v-" + Date.now(),
+          text: state.currentPopoverData.text,
+          translation: state.currentPopoverData.translation,
+          context: state.currentPopoverData.context
+        });
+        saveVocab();
+        renderVocabList();
+        showToast("已加入生词本");
+      });
+
+      // Selection change works reliably on Android/HarmonyOS tablets & desktop
+      document.addEventListener("selectionchange", onSelectionChanged);
+      document.addEventListener("mousedown", (e) => {
+        const pop = document.getElementById("translatePopover");
+        const bar = document.getElementById("selectionActionBar");
+        if (!pop.classList.contains("hidden") && !pop.contains(e.target) && !bar.contains(e.target) && !e.target.closest(".word-token") && !e.target.closest(".trans-para-btn")) {
+          hidePopover();
+        }
+      });
+
+      document.getElementById("copyVocabBtn").addEventListener("click", () => {
+        if (!state.vocab.length) return showToast("生词本为空");
+        const md = state.vocab.map(v => `- **${v.text}**：${v.translation}\n  > ${v.context}`).join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(md).then(() => showToast("已复制 Markdown 格式生词本")).catch(() => fallbackCopy(md));
+        } else {
+          fallbackCopy(md);
+        }
+      });
+
+      document.getElementById("clearVocabBtn").addEventListener("click", () => {
+        if (!state.vocab.length) return;
+        state.vocab = [];
+        saveVocab();
+        renderVocabList();
+        showToast("已清空生词本");
+      });
+
+      // Import modal
+      const importModal = document.getElementById("importModal");
+      document.getElementById("openImportBtn").addEventListener("click", () => {
+        importModal.classList.remove("hidden");
+        importModal.classList.add("flex");
+      });
+      document.getElementById("closeImportModalBtn").addEventListener("click", () => {
+        importModal.classList.add("hidden");
+        importModal.classList.remove("flex");
+      });
+      document.getElementById("submitCustomArticleBtn").addEventListener("click", () => {
+        const title = document.getElementById("customTitleInput").value.trim();
+        const source = document.getElementById("customSourceInput").value;
+        const enRaw = document.getElementById("customEnInput").value.trim();
+        const zhRaw = document.getElementById("customZhInput").value.trim();
+        if (!title || !enRaw) return showToast("请至少填写英文标题和英文正文");
+
+        const enParas = enRaw.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+        const zhParas = zhRaw ? zhRaw.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean) : [];
+        const newArticle = {
+          id: "custom-" + Date.now(),
+          source,
+          category: "自定义导入",
+          level: "自选",
+          date: new Date().toISOString().slice(0, 10),
+          readTime: `${Math.max(1, Math.ceil(enRaw.split(/\s+/).length / 130))} 分钟`,
+          title,
+          titleZh: zhParas[0] ? zhParas[0].slice(0, 28) + "…" : "自定义精读文章",
+          summary: enParas[0].slice(0, 80),
+          paragraphs: enParas.map((en, i) => ({ en, zh: zhParas[i] || "" }))
+        };
+        state.articles.unshift(newArticle);
+        state.activeArticleId = newArticle.id;
+        state.sourceFilter = "all";
+        saveCustomArticles();
+        renderSourceFilters();
+        renderArticleList();
+        renderActiveArticle();
+        importModal.classList.add("hidden");
+        importModal.classList.remove("flex");
+        document.getElementById("customTitleInput").value = "";
+        document.getElementById("customEnInput").value = "";
+        document.getElementById("customZhInput").value = "";
+        showToast("文章已导入");
+      });
+
+      // Settings modal
+      const settingsModal = document.getElementById("settingsModal");
+      document.getElementById("openSettingsBtn").addEventListener("click", () => {
+        document.querySelectorAll('input[name="engineMode"]').forEach(r => {
+          r.checked = r.value === state.engineMode;
+        });
+        document.getElementById("llmBaseUrlInput").value = state.llmBaseUrl;
+        document.getElementById("llmModelInput").value = state.llmModel;
+        document.getElementById("llmApiKeyInput").value = state.llmApiKey;
+        document.getElementById("speechAccentSelect").value = state.speechAccent;
+        updateLlmBoxVisibility();
+        settingsModal.classList.remove("hidden");
+        settingsModal.classList.add("flex");
+      });
+      document.querySelectorAll('input[name="engineMode"]').forEach(r => {
+        r.addEventListener("change", updateLlmBoxVisibility);
+      });
+      document.getElementById("closeSettingsModalBtn").addEventListener("click", () => {
+        settingsModal.classList.add("hidden");
+        settingsModal.classList.remove("flex");
+      });
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        state.engineMode = document.querySelector('input[name="engineMode"]:checked')?.value || "online";
+        state.llmBaseUrl = document.getElementById("llmBaseUrlInput").value.trim() || "https://api.deepseek.com/v1";
+        state.llmModel = document.getElementById("llmModelInput").value.trim() || "deepseek-chat";
+        state.llmApiKey = document.getElementById("llmApiKeyInput").value.trim();
+        state.speechAccent = document.getElementById("speechAccentSelect").value;
+        savePrefs();
+        renderEngineStatus();
+        settingsModal.classList.add("hidden");
+        settingsModal.classList.remove("flex");
+        showToast("翻译与朗读设置已保存");
+      });
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已复制 Markdown 格式生词本");
+      } catch (e) {
+        showToast("复制失败，请手动选中复制");
+      }
+      document.body.removeChild(ta);
+    }
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    loadSavedState();
+    applyTheme();
+    renderEngineStatus();
+    renderModeButtons();
+    renderSourceFilters();
+    renderVocabList();
+    bindEvents();
+    loadDailyFeed(false);
+    lucide.createIcons();
+  </script>
+</body>
+</html>
