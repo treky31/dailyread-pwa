@@ -2,45 +2,87 @@ name: Daily English News Update
 
 on:
   schedule:
-    # 每天 UTC 23:00 运行 = 北京时间每天早上 07:00 自动更新
+    # Beijing time 07:00 the next day.
     - cron: "0 23 * * *"
-  # 支持在 GitHub 网页端随时手动点击「Run workflow」立即测试
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily_update.yml'
+      - 'index.html'
+      - 'manifest.json'
+      - 'sw.js'
+      - 'data/**'
+      - 'icons/**'
 
-permissions:
-  contents: write
+concurrency:
+  group: dailyread-pages
+  cancel-in-progress: false
 
 jobs:
   fetch-and-update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
 
       - name: Set up Python
+        if: github.event_name != 'push'
         uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
       - name: Install dependencies
+        if: github.event_name != 'push'
         run: pip install -r scripts/requirements.txt
 
-      - name: Fetch daily China Daily & BBC articles
+      - name: Fetch daily articles
+        if: github.event_name != 'push'
         env:
-          # 可选：如果在 GitHub Secrets 里配置了大模型 API，会自动为纯英文 BBC 文章补充段落中文参考译文
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: python scripts/fetch_news.py
 
       - name: Commit updated articles.json
+        if: github.event_name != 'push'
         run: |
           git config user.name "DailyRead Bot"
           git config user.email "actions@github.com"
           git add data/articles.json
           if git diff --staged --quiet; then
-            echo "No new articles to commit."
+            echo "No article data changes."
           else
             git commit -m "chore: daily English news update ($(date -u +'%Y-%m-%d'))"
             git push
           fi
+
+      - name: Prepare site files
+        run: |
+          site="$RUNNER_TEMP/dailyread-site"
+          mkdir -p "$site/data"
+          cp index.html manifest.json sw.js "$site/"
+          cp -R icons "$site/"
+          cp data/articles.json "$site/data/"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/dailyread-site
+
+  deploy:
+    needs: fetch-and-update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
