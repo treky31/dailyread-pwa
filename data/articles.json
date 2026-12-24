@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-23 03:12 UTC",
+  "updatedAt": "2026-12-24 00:39 UTC",
   "articles": [
     {
       "id": "cd-d9cb1fbb",
       "source": "China Daily",
       "category": "双语新闻 · 自动同步",
       "level": "B1-B2",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "readTime": "6 分钟",
       "title": "Do you ever get that feeling that there aren't enough hours in the day? That time is som…",
       "titleZh": "研究：置身大自然会对你体验时间的方式产生深远影响 Being in nature has a profound effect on how you experience time 中国日报网  \n              2024-09-05 15:01",
@@ -60,7 +60,7 @@
       "source": "China Daily",
       "category": "双语新闻 · 自动同步",
       "level": "B1-B2",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "readTime": "2 分钟",
       "title": "The exports of China's sporting goods and equipment surged 16.7 percent year-on-year in…",
       "titleZh": "【双语财讯】“中国造”体育用品出口火热 中国已成为全球最大体育用品出口国 China sees rapid growth of sporting goods exports 中国日报网  \n              2024-09-03 15:15",
@@ -96,9 +96,9 @@
     {
       "id": "bbc-468018ed",
       "source": "BBC Learning English",
-      "category": "BBC Learning / Education · 自动同步",
+      "category": "BBC Education · 自动同步",
       "level": "B1-B2",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "readTime": "2 分钟",
       "title": "Cambridge chancellor denies misconduct towards students after university investigation",
       "titleZh": "",
@@ -135,6 +135,144 @@
         },
         {
           "en": "The University of Cambridge said it and Pembroke College had received complaints in April \"alleging inappropriate behaviour\" during that period, including \"serious misconduct involving inappropriate staff-student relationships\", as well as breaches of the college's standards of conduct.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-3a15f60a",
+      "source": "BBC Learning English",
+      "category": "BBC World · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-24",
+      "readTime": "2 分钟",
+      "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+      "titleZh": "",
+      "summary": "Deadly missile strike on Kyiv damages residential buildings and a school",
+      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "Deadly missile strike on Kyiv damages residential buildings and a school",
+          "zh": ""
+        },
+        {
+          "en": "At least 14 people have been killed and two dozen injured in Russian air attacks on Kyiv, Zaporizhzhia and Dnipro, according to Ukrainian authorities, ahead of the first of three 48-hour ceasefires set to begin on Wednesday night.",
+          "zh": ""
+        },
+        {
+          "en": "The overnight barrage was one of the most sustained on Kyiv in recent weeks, beginning with a wave of drones before at least a dozen ballistic missiles hit the city.",
+          "zh": ""
+        },
+        {
+          "en": "At least four more people were killed when a road was struck and 14 cars caught fire in the city's Podilskyi district, the city's mayor said on Wednesday afternoon.",
+          "zh": ""
+        },
+        {
+          "en": "In Zaporizhzhia, at least seven people were killed, including a mother and her two daughters, when a drone hit an apartment building.",
+          "zh": ""
+        },
+        {
+          "en": "\"It is important that the world not remain silent about yet another Russian war crime â killings and destruction ahead of Christmas,\" Ukrainian President Volodymyr Zelensky said.",
+          "zh": ""
+        },
+        {
+          "en": "Writing on X, he accused Russia of \"displaying its utterly asinine evil and its desire to destroy lives\".",
+          "zh": ""
+        },
+        {
+          "en": "Kyrylo Budanov, head of the president's office, described Russia's alleged attacks on civilian infrastructure \"one day before the ceasefire and on the eve of Christmas\" as a \"rare perversion\".",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-ade2742d",
+      "source": "BBC Learning English",
+      "category": "BBC Science & Environment · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-24",
+      "readTime": "2 分钟",
+      "title": "Severe weather sweeps across US on busiest travel day before Christmas",
+      "titleZh": "",
+      "summary": "The storm has been dumping snow on St Paul, Minnesota",
+      "url": "https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "The storm has been dumping snow on St Paul, Minnesota",
+          "zh": ""
+        },
+        {
+          "en": "Severe storms are sweeping across parts of the US, disrupting Christmas travel plans for millions of Americans, with Wednesday expected to be among the busiest travel days of the year.",
+          "zh": ""
+        },
+        {
+          "en": "Blizzard warnings are in effect across large parts of the central US, while the south faces the threat of flash flooding and tornadoes. Heavy snow is hitting Minnesota and Iowa, where hazardous conditions have forced the closure of some highways.",
+          "zh": ""
+        },
+        {
+          "en": "The East Coast is braced for strong winds and heavy rain. New Jersey's governor has declared a state of emergency beginning 22:00 local time (03:00GMT).",
+          "zh": ""
+        },
+        {
+          "en": "More than 7,000 flights have been cancelled or delayed, according to flight tracking site FlightAware.",
+          "zh": ""
+        },
+        {
+          "en": "Travelers make their way through Boston Logan International Airport during the holiday travel rush on 23 December",
+          "zh": ""
+        },
+        {
+          "en": "Several airlines, including American, Southwest, Delta, and JetBlue are offering many passengers the option to change or cancel their flights.",
+          "zh": ""
+        },
+        {
+          "en": "The Federal Aviation Administration (FAA) said last week there would be more than 305,000 flights scheduled between 21-27 December - and Wednesday was expected to be the busiest with 49,297 flights.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-f8ad7276",
+      "source": "BBC Learning English",
+      "category": "BBC Technology · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-24",
+      "readTime": "2 分钟",
+      "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+      "titleZh": "",
+      "summary": "Elon Musk's SpaceX on Wednesday has said it imposed speed limits on âits internet satellite s",
+      "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "Elon Musk's SpaceX on Wednesday has said it imposed speed limits on âits internet satellite service Starlink in Ukraine in October, claiming the country had violated the terms of its contract with the US government.",
+          "zh": ""
+        },
+        {
+          "en": "The restrictions remain in place in Ukrainian territories occupied by Russia, according to SpaceX and Ukraine.",
+          "zh": ""
+        },
+        {
+          "en": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity during its war with Russia.",
+          "zh": ""
+        },
+        {
+          "en": "SpaceX said the US Air Force had confirmed that imposing caps on the speed of the service in Ukraine was \"consistent with our contractual obligations,\" a claim the BBC has asked the US Department of Defense to confirm.",
+          "zh": ""
+        },
+        {
+          "en": "Russia launched its full-scale invasion of Ukraine in February 2022.",
+          "zh": ""
+        },
+        {
+          "en": "Starlink has become a vital tool for Ukraine's defense. It uses the SpaceX technology for internet access that allows it to fight Russia's jet-powered drones.",
+          "zh": ""
+        },
+        {
+          "en": "The ChargÃ© d'Affaires at the Ukrainian Embassy in Washington, Denys Sienik, told the BBC that its understanding had been that \"the use case involving low-speed aerial platforms\" was permitted under its contract. Prior to the speed restrictions, it had received no communications suggesting the systems were being misused.",
+          "zh": ""
+        },
+        {
+          "en": "Ukraine said it has asked SpaceX and the US military for clarity on the issue.",
           "zh": ""
         }
       ]
@@ -687,144 +825,6 @@
         },
         {
           "en": "\"Its not just the cameras themselves. It's Ofsted having the ability to review them, the management team of nurseries using them effectively,\" he said.",
-          "zh": ""
-        }
-      ]
-    },
-    {
-      "id": "bbc-65b14855",
-      "source": "BBC Learning English",
-      "category": "BBC Learning / Education · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-04",
-      "readTime": "2 分钟",
-      "title": "Badenoch brands school plans 'evil' in angry clash with PM",
-      "titleZh": "",
-      "summary": "Watch: Badenoch says Labour will \"destroy\" childrenâs life chances with \"evil\" school plans",
-      "url": "https://www.bbc.co.uk/news/articles/ckq6e0qpd28qo?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "Watch: Badenoch says Labour will \"destroy\" childrenâs life chances with \"evil\" school plans",
-          "zh": ""
-        },
-        {
-          "en": "Kemi Badenoch has denounced Labour's plans for the school curriculum in England as \"evil\", in angry Commons exchanges with Andy Burnham.",
-          "zh": ""
-        },
-        {
-          "en": "Speaking at Prime Minister's Questions, the Tory leader accused ministers of \"dumbing down\" subjects with changes that would \"destroy educational outcomes\" for a generation of pupils.",
-          "zh": ""
-        },
-        {
-          "en": "But the prime minister said the proposals had been widely welcomed, and would widen life opportunities for a greater number of school leavers.",
-          "zh": ""
-        },
-        {
-          "en": "And he rounded on the Tory education record, accusing the party of ignoring technical education and turning schools into \"exam factories\".",
-          "zh": ""
-        },
-        {
-          "en": "The changes unveiled on Monday would create a raft of new creative and technical GCSEs such as ceramics, robotics and game design, with teenagers able to choose them instead of subjects like history and languages.",
-          "zh": ""
-        },
-        {
-          "en": "The mandatory grammar, punctuation and spelling test at Year 6 could also potentially be removed, with pupils assessed on their oracy - their speaking and listening skills - throughout the year.",
-          "zh": ""
-        },
-        {
-          "en": "Labour argues the changes will help prepare pupils for the modern world of work, but the Conservatives have claimed children in disadvantaged areas will be pressured not to follow academic subjects as a result.",
-          "zh": ""
-        }
-      ]
-    },
-    {
-      "id": "bbc-4c3e5439",
-      "source": "BBC Learning English",
-      "category": "BBC Learning / Education · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-02",
-      "readTime": "2 分钟",
-      "title": "Navigating the first Christmas without a loved one - from those who have done it",
-      "titleZh": "",
-      "summary": "Becca Murphy printed out photos of the last Christmas she spent with her dad, Alex",
-      "url": "https://www.bbc.co.uk/news/articles/cqx2e5n5e709o?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "Becca Murphy printed out photos of the last Christmas she spent with her dad, Alex",
-          "zh": ""
-        },
-        {
-          "en": "A butcher by trade, Becca Murphy's father was in his element when it came to choosing the choicest cuts of meat for Christmas.",
-          "zh": ""
-        },
-        {
-          "en": "\"He would work his last day on Christmas Eve and he'd bring home the turkey, the ham, the pigs in blankets - everything,\" says Becca.",
-          "zh": ""
-        },
-        {
-          "en": "Her dad, Alex, died of a brain tumour aged 66 in February 2025, and last year was her family's first Christmas without him.",
-          "zh": ""
-        },
-        {
-          "en": "\"We didn't have anyone to carve the meat,\" says Becca, 25. \"Me and my mum just stared at the turkey.\"",
-          "zh": ""
-        },
-        {
-          "en": "Becca and other families share their stories and give advice on how to cope with your first Christmas without a loved one.",
-          "zh": ""
-        },
-        {
-          "en": "Becca, from Manchester, says it helps her to remember lots of families are going through something similar.",
-          "zh": ""
-        },
-        {
-          "en": "\"I think more people than you think are not [that] joyful at Christmas,\" she says. \"[It's] somewhat comforting to know that you're not alone in that.\"",
-          "zh": ""
-        }
-      ]
-    },
-    {
-      "id": "bbc-14a7ee67",
-      "source": "BBC Learning English",
-      "category": "BBC Learning / Education · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-02",
-      "readTime": "2 分钟",
-      "title": "New curriculum will prepare 'children for the future', minister tells MPs",
-      "titleZh": "",
-      "summary": "Education Secretary Lucy Powell described the reforms as \"once-in-a-generation\"",
-      "url": "https://www.bbc.co.uk/news/articles/cqn8340xvvxlo?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "Education Secretary Lucy Powell described the reforms as \"once-in-a-generation\"",
-          "zh": ""
-        },
-        {
-          "en": "The government's curriculum overhaul in England will prepare young people for the future, Education Secretary Lucy Powell has told MPs.",
-          "zh": ""
-        },
-        {
-          "en": "Unveiling the new plans, which she described as the \"biggest transformation in a generation\", Powell said it was the government's job to ensure young people were not stuck in \"some bygone past\".",
-          "zh": ""
-        },
-        {
-          "en": "Among the plans is the introduction of vocational GCSEs, which will give more space to new subjects from artificial intelligence (AI) to healthcare.",
-          "zh": ""
-        },
-        {
-          "en": "Responding to Powell's statement in the House of Commons, her Conservative counterpart Laura Trott said Labour were \"taking a wrecking ball to school standards in this country\".",
-          "zh": ""
-        },
-        {
-          "en": "Trott previously accused Labour of \"watering down\" core subjects such as science, describing the changes as a \"disaster\" for children.",
-          "zh": ""
-        },
-        {
-          "en": "Announcing the plans on Monday, Powell said it is not necessary to choose between knowledge and skills, telling MPs that \"young people need both\".",
-          "zh": ""
-        },
-        {
-          "en": "\"The new curriculum is knowledge rich, with the skills and know-how needed to succeed in the modern age,\" she said.",
           "zh": ""
         }
       ]
