@@ -553,12 +553,12 @@
         const res = await fetch(`./data/articles.json?t=${Date.now()}`);
         if (!res.ok) throw new Error("Feed fetch failed");
         const payload = await res.json();
-        const remoteList = Array.isArray(payload.articles) ? payload.articles : [];
-        if (remoteList.length) {
+        if (Array.isArray(payload.articles)) {
+          const remoteList = payload.articles;
           state.articles = [...custom, ...remoteList];
           state.updatedAt = payload.updatedAt || "";
           if (!state.articles.some(a => a.id === state.activeArticleId)) {
-            state.activeArticleId = state.articles[0].id;
+            state.activeArticleId = state.articles[0]?.id || null;
           }
           renderArticleList();
           renderActiveArticle();
@@ -701,9 +701,11 @@
 
     function renderActiveArticle() {
       const article = state.articles.find(a => a.id === state.activeArticleId) || state.articles[0];
-      if (!article) return;
-
       const container = document.getElementById("articleContainer");
+      if (!article) {
+        container.innerHTML = '<p class="text-center py-10 text-sm text-mut">最近 7 天暂无文章</p>';
+        return;
+      }
       const paragraphsHtml = (article.paragraphs || []).map((p, idx) => {
         const key = `${article.id}-${idx}`;
         const userTrans = state.practiceInputs[key] || "";
