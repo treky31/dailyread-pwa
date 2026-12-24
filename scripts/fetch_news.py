@@ -10,7 +10,7 @@ import json
 import os
 import re
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import urljoin
@@ -31,7 +31,8 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9,zh-CN;q=0.8",
 }
 
-MAX_ARTICLES_TOTAL = 18
+RETENTION_DAYS = 7
+BEIJING_TIME = timezone(timedelta(hours=8))
 CHINA_DAILY_LIST_URL = "https://language.chinadaily.com.cn/news_bilingual/"
 BBC_RSS_FEEDS = [
     ("BBC Education", "https://feeds.bbci.co.uk/news/education/rss.xml"),
@@ -39,6 +40,7 @@ BBC_RSS_FEEDS = [
     ("BBC Science & Environment", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
     ("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
 ]
+
 
 def make_id(prefix: str, url: str) -> str:
     digest = hashlib.md5(url.encode("utf-8")).hexdigest()[:8]
@@ -288,41 +290,65 @@ def parse_bbc_article(url: str, fallback_title: str, label: str) -> Optional[Dic
         return None
 
 
-def load_existing() -> List[Dict]:
+def load_existing() -> tuple[list[dict], dict[str, str]]:
     if not DATA_FILE.exists():
-        return []
-    try:
-        payload = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-        if isinstance(payload, dict) and isinstance(payload.get("articles"), list):
-            return payload["articles"]
-        if isinstance(payload, list):
-            return payload
-    except Exception:
-        pass
-    return []
+        return [], {}
+
+    payload = json.loads(DATA_FILE.read_text(encoding="utf-8-sig"))
+    if isinstance(payload, list):
+        return payload, {}
+    if isinstance(payload, dict) and isinstance(payload.get("articles"), list):
+        first_seen = payload.get("firstSeen", {})
+        if isinstance(first_seen, dict):
+            return payload["articles"], first_seen
+    raise ValueError(f"Unexpected article data format in {DATA_FILE}")
+
+
+def retain_recent_articles(
+    fresh: list[dict], existing: list[dict], first_seen: dict[str, str], today: date,
+) -> list[dict]:
+    cutoff = (today - timedelta(days=RETENTION_DAYS - 1)).isoformat()
+    today_text = today.isoformat()
+
+    # Migrate prior archives using their existing article dates.
+    for article in existing:
+        article_id = article.get("id")
+        if article_id and article_id not in first_seen:
+            try:
+                archive_date = date.fromisoformat(article.get("date", ""))
+            except (TypeError, ValueError):
+                archive_date = today
+            first_seen[article_id] = min(archive_date, today).isoformat()
+
+    articles_by_id = {}
+    for article in fresh + existing:
+        article_id = article.get("id")
+        if not article_id or article_id in articles_by_id:
+            continue
+        # Keep the ID and first collection date after removing the article,
+        # so an old story still in the RSS feed cannot return as a new one.
+        article_date = first_seen.setdefault(article_id, today_text)
+        if cutoff <= article_date <= today_text:
+            articles_by_id[article_id] = {**article, "date": article_date}
+
+    return sorted(articles_by_id.values(), key=lambda article: article["date"], reverse=True)
 
 
 def main() -> None:
-    existing = load_existing()
+    existing, first_seen = load_existing()
     fresh_cd = fetch_china_daily_bilingual(limit=3)
     fresh_bbc = fetch_bbc_articles(limit=len(BBC_RSS_FEEDS))
 
     print(f"[INFO] Fetched {len(fresh_cd)} China Daily + {len(fresh_bbc)} BBC articles.")
 
-    # Merge newest first, deduplicate by id
-    merged: List[Dict] = []
-    seen_ids = set()
-    for item in fresh_cd + fresh_bbc + existing:
-        item_id = item.get("id")
-        if item_id and item_id not in seen_ids:
-            seen_ids.add(item_id)
-            merged.append(item)
-
-    merged = merged[:MAX_ARTICLES_TOTAL]
+    now = datetime.now(timezone.utc)
+    today = now.astimezone(BEIJING_TIME).date()
+    merged = retain_recent_articles(fresh_cd + fresh_bbc, existing, first_seen, today)
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "updatedAt": now.strftime("%Y-%m-%d %H:%M UTC"),
         "articles": merged,
+        "firstSeen": first_seen,
     }
     DATA_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[INFO] Saved {len(merged)} articles to {DATA_FILE}")
