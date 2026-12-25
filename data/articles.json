@@ -1,6 +1,144 @@
 {
-  "updatedAt": "2026-12-24 00:58 UTC",
+  "updatedAt": "2026-12-25 02:52 UTC",
   "articles": [
+    {
+      "id": "bbc-6ac82e59",
+      "source": "BBC Learning English",
+      "category": "BBC World · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-25",
+      "readTime": "2 分钟",
+      "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
+      "titleZh": "",
+      "summary": "'The silence frightens us': Ceasefire calm unsettles residents of front-line Ukrainian city",
+      "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "'The silence frightens us': Ceasefire calm unsettles residents of front-line Ukrainian city",
+          "zh": ""
+        },
+        {
+          "en": "The leaders of Ukraine and Russia say the current 48-hour Christmas ceasefire appears to be holding despite reports of some violations, as Kyiv and key European allies called for it to be extended across the festive period.",
+          "zh": ""
+        },
+        {
+          "en": "Ukrainian President Volodymyr Zelensky said there had been no major aerial attacks and the front line was mostly calm but there were \"dead and injured\" from smaller drone attacks, shelling and gunfire.",
+          "zh": ""
+        },
+        {
+          "en": "Russian President Vladimir Putin said there were \"some minor violations, but they are of no significant consequence\".",
+          "zh": ""
+        },
+        {
+          "en": "The three short ceasefires, timed to coincide with Christmas on 25 December, New year's Eve and Day and the Orthodox Christmas on 7 January, were brokered by the US earlier this month.",
+          "zh": ""
+        },
+        {
+          "en": "In an interview, the Russian president said: \"There are no artillery strikes, missile attacks, or airstrikes being carried out - neither deep into Russian territory nor deep into Ukrainian territory.\"",
+          "zh": ""
+        },
+        {
+          "en": "The current ceasefire began at 21:00 GMT on Wednesday. In a social media post, Zelensky thanked the US for the ceasefire agreement \"that makes a period of silence possible over Christmas and the New Year holidays\".",
+          "zh": ""
+        },
+        {
+          "en": "The UK, France, Germany, Italy, Poland and the European Commission called for a \"full and continuous ceasefire, on land, in the sky and at sea\" between the Christmases.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-b46ab41f",
+      "source": "BBC Learning English",
+      "category": "BBC Science & Environment · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-25",
+      "readTime": "2 分钟",
+      "title": "Christmas Eve storm bring flight chaos and flood warnings to US",
+      "titleZh": "",
+      "summary": "Streets flood in the Howard Beach neighbourhood of New York City.",
+      "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "Streets flood in the Howard Beach neighbourhood of New York City.",
+          "zh": ""
+        },
+        {
+          "en": "Winter storms across the US are wreaking havoc on holiday travel as thousands of travellers face delays, cancellations, and ground stops due to inclement weather.",
+          "zh": ""
+        },
+        {
+          "en": "More than 1,200 flights within, into, or out of the US were cancelled on Thursday and more than 6,800 were delayed, according to the aviation tracking service FlightAware.",
+          "zh": ""
+        },
+        {
+          "en": "Some of the busiest airports on the East Coast, including John F Kennedy International Airport in New York and Newark Liberty International in New Jersey, had ground stops due to high winds.",
+          "zh": ""
+        },
+        {
+          "en": "The National Weather Service (NWS) also issued flood advisories for parts of the eastern US, and drivers faced flooded streets in parts of Connecticut on Thursday afternoon.",
+          "zh": ""
+        },
+        {
+          "en": "US storms continue to bring Christmas travel disruption",
+          "zh": ""
+        },
+        {
+          "en": "The NWS issued a flash flood warning for southwestern Connecticut, as well as coastal parts of the state.",
+          "zh": ""
+        },
+        {
+          "en": "About 185,000 customers across the US had lost power as of 20:00 EST (01:00 GMT), according to Poweroutage.us. More than 39,000 customers in Connecticut were experiencing outages along with almost 29,000 in Maine and 12,000 in New York state.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-06d7cab0",
+      "source": "BBC Learning English",
+      "category": "BBC Technology · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-25",
+      "readTime": "2 分钟",
+      "title": "Sale of Meta smart glasses banned in Netherlands",
+      "titleZh": "",
+      "summary": "Meta must immediately stop selling its smart glasses in the Netherlands, a court has ruled.",
+      "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "Meta must immediately stop selling its smart glasses in the Netherlands, a court has ruled.",
+          "zh": ""
+        },
+        {
+          "en": "The tech giant was \"responsible for offering the glasses without sufficiently effective safeguards to protect the privacy of others,\" Amsterdam District Court said.",
+          "zh": ""
+        },
+        {
+          "en": "The AI-powered glasses, which have a camera in them, have been at the centre of privacy concerns from consumer groups around the world, but this is one of the toughest restrictions imposed on the product yet.",
+          "zh": ""
+        },
+        {
+          "en": "Meta said it would appeal the interim decision, which it said was \"based on an incorrect assessment of how our products and privacy protections work\".",
+          "zh": ""
+        },
+        {
+          "en": "The ruling also bans Meta from using videos of people who live in the Netherlands to train AI.",
+          "zh": ""
+        },
+        {
+          "en": "In a statement, Meta added: \"Our glasses were built with privacy safeguards that go way beyond what any smartphone offers and comply with applicable regulations, including GDPR.\"",
+          "zh": ""
+        },
+        {
+          "en": "GDPR is the privacy law which governs how companies can use people's data in the EU.",
+          "zh": ""
+        },
+        {
+          "en": "The case was brought to the court by consumer association Consumentenbond and rights groups Offlimits and The Firewall.",
+          "zh": ""
+        }
+      ]
+    },
     {
       "id": "cd-d9cb1fbb",
       "source": "China Daily",
@@ -414,52 +552,6 @@
           "zh": ""
         }
       ]
-    },
-    {
-      "id": "bbc-2a13203f",
-      "source": "BBC Learning English",
-      "category": "BBC Learning / Education · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-18",
-      "readTime": "2 分钟",
-      "title": "Ofsted chief says it must inspect schools 'without fear or favour' after criticism",
-      "titleZh": "",
-      "summary": "Ofsted should inspect schools \"without fear or favour\" to protect children's interests, chief i",
-      "url": "https://www.bbc.co.uk/news/articles/c9j3kdgj7rl8o?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "Ofsted should inspect schools \"without fear or favour\" to protect children's interests, chief inspector Sir Martyn Oliver has told MPs, after its new system was criticised by head teachers.",
-          "zh": ""
-        },
-        {
-          "en": "Sir Martyn faced questions a week after extra changes were announced to the school \"report card\" inspections of England's schools.",
-          "zh": ""
-        },
-        {
-          "en": "The education committee heard parents were faced with choosing schools based on both the old, single-word judgements and the new system introduced in November 2025.",
-          "zh": ""
-        },
-        {
-          "en": "The National Association of Head Teachers union said the inspectorate needed to rebuild trust after showing \"reckless disregard\" for school leaders' wellbeing over the last year.",
-          "zh": ""
-        },
-        {
-          "en": "Tuesday's hearing has come at a crucial moment for Sir Martyn, after a bruising few months in which the new inspection system lost the confidence of both head teachers' unions in England .",
-          "zh": ""
-        },
-        {
-          "en": "It had replaced the system scoring schools with one overall grade, such as \"good\", with report cards grading different aspects of a school, including achievement, behaviour and leadership, from \"exceptional\" down to needing \"urgent improvement\".",
-          "zh": ""
-        },
-        {
-          "en": "Sir Martyn told MPs the new system was more nuanced and complex.",
-          "zh": ""
-        },
-        {
-          "en": "Sir Martyn had his regular appearance at the education committee a week after changes to inspections were announced",
-          "zh": ""
-        }
-      ]
     }
   ],
   "firstSeen": {
@@ -480,6 +572,9 @@
     "bbc-f6be94b7": "2026-12-08",
     "bbc-53b94be9": "2026-12-08",
     "bbc-4ca16ea3": "2026-12-08",
-    "bbc-c91c560d": "2026-12-07"
+    "bbc-c91c560d": "2026-12-07",
+    "bbc-6ac82e59": "2026-12-25",
+    "bbc-b46ab41f": "2026-12-25",
+    "bbc-06d7cab0": "2026-12-25"
   }
 }
