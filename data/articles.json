@@ -1,6 +1,144 @@
 {
-  "updatedAt": "2026-12-25 02:52 UTC",
+  "updatedAt": "2026-12-26 02:42 UTC",
   "articles": [
+    {
+      "id": "bbc-ebaf11b5",
+      "source": "BBC Learning English",
+      "category": "BBC World · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-26",
+      "readTime": "2 分钟",
+      "title": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
+      "titleZh": "",
+      "summary": "Many residents of Kyiv have been sheltering overnight in the capital's underground metro statio",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "Many residents of Kyiv have been sheltering overnight in the capital's underground metro stations",
+          "zh": ""
+        },
+        {
+          "en": "Russia launched a ballistic missile attack on Ukraine a little over an hour after a two-day Christmas ceasefire between them expired on Friday night, Ukrainian authorities said.",
+          "zh": ""
+        },
+        {
+          "en": "\"Explosions in Kyiv,\" said Mayor Vitaly Klitschko. No casualties were initially reported.",
+          "zh": ""
+        },
+        {
+          "en": "The two sides had reported no major strikes during the ceasefire that ended at 21:01 GMT (23:01 Kyiv time) - although both accused the other of violations.",
+          "zh": ""
+        },
+        {
+          "en": "The truce was the first of three brokered by the US to cover Christmas, New Year and the Orthodox Christmas on 7 January. Kyiv and its allies called for a \"full and continuous\" truce but Moscow refused.",
+          "zh": ""
+        },
+        {
+          "en": "Finland also accused Russia of violating its airspace twice in the last week.",
+          "zh": ""
+        },
+        {
+          "en": "Russia launched a full-scale invasion of Ukraine in February 2022 and currently controls about 20% of Ukrainian territory.",
+          "zh": ""
+        },
+        {
+          "en": "The truce was the first of three which are meant to take effect over the next two weeks",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-92fe5c30",
+      "source": "BBC Learning English",
+      "category": "BBC Science & Environment · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-26",
+      "readTime": "2 分钟",
+      "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
+      "titleZh": "",
+      "summary": "Winter storms threatened Christmas celebrations across the US as gusty winds, snow and rain lef",
+      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "Winter storms threatened Christmas celebrations across the US as gusty winds, snow and rain left hundreds of thousands without power and disrupted travel plans.",
+          "zh": ""
+        },
+        {
+          "en": "About 150,000 customers, mainly on the East Coast, were still without power as of 16:00 EST (21:00 GMT), according to Poweroutage.us, a monitoring website.",
+          "zh": ""
+        },
+        {
+          "en": "More than 2,600 flights originating from or bound for the US had been delayed as of Friday afternoon, and 400 had been cancelled, according to the tracking service FlightAware. On Christmas Eve, nearly 800 flights were cancelled.",
+          "zh": ""
+        },
+        {
+          "en": "The National Weather Service (NWS) said the Great Lakes and eastern US would continue to be affected by \"strong thunderstorms through Christmas\".",
+          "zh": ""
+        },
+        {
+          "en": "At midday, more than 200,000 customers were experiencing power cuts, including more than 100,000 in Maine, 22,000 in Connecticut and 11,000 in New York.",
+          "zh": ""
+        },
+        {
+          "en": "Several states were expecting snow, including Washington, Philadelphia, New York and Boston.",
+          "zh": ""
+        },
+        {
+          "en": "On Christmas Eve, power companies Con Edison and PSEG said extra crews had been brought in to respond to outages across New York and New Jersey.",
+          "zh": ""
+        },
+        {
+          "en": "Officials urged residents to keep phones charged and torches at hand in case the power goes out.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-bd6770ee",
+      "source": "BBC Learning English",
+      "category": "BBC Technology · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-26",
+      "readTime": "2 分钟",
+      "title": "German voice actors who fear being dubbed out of existence by AI",
+      "titleZh": "",
+      "summary": "The voices of Natascha Geisler (L), Claudia Urbschat-Mingues (C) and Patrick Winczewski (R) are",
+      "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "The voices of Natascha Geisler (L), Claudia Urbschat-Mingues (C) and Patrick Winczewski (R) are well known to German film and TV audiences",
+          "zh": ""
+        },
+        {
+          "en": "At the beginning of this year, hundreds of German dubbing actors stopped working for Netflix. The streaming giant had introduced new AI contracts and the actors feared that, if they were signed, their voices would eventually end up being replaced by an AI version of themselves.",
+          "zh": ""
+        },
+        {
+          "en": "In Germany, nearly all international movies, films and series are dubbed, so the role of the dubbing artist - or Synchronsprecher - is central to the audience's experience. Each foreign actor tends to have the same German voice throughout their career.",
+          "zh": ""
+        },
+        {
+          "en": "What amounted to a boycott at the start has since lost some of its impetus. Some voice actors struggled with the loss of work. Then, last month, German film and TV actors' union BFFS negotiated a new contract with Netflix to add further protection for them.",
+          "zh": ""
+        },
+        {
+          "en": "The deal did not include an option to object to AI being trained on recordings of their voices.",
+          "zh": ""
+        },
+        {
+          "en": "Netflix says its use of AI is in accordance with the law in the relevant territory.",
+          "zh": ""
+        },
+        {
+          "en": "That contract has divided Germany's dubbing community, and some of the country's most prominent voices have continued to oppose it and take on Netflix independently.",
+          "zh": ""
+        },
+        {
+          "en": "\"We don't just want our culture to be taken away,\" says Patrick Winczewski, the German voice actor for Hugh Grant and Tom Cruise, who continues to object to the Netflix contract.",
+          "zh": ""
+        }
+      ]
+    },
     {
       "id": "bbc-6ac82e59",
       "source": "BBC Learning English",
@@ -506,52 +644,6 @@
           "zh": ""
         }
       ]
-    },
-    {
-      "id": "bbc-ce7de231",
-      "source": "BBC Learning English",
-      "category": "BBC Learning / Education · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-19",
-      "readTime": "2 分钟",
-      "title": "Meta launches changes for teens in US following $18bn settlement",
-      "titleZh": "",
-      "summary": "Teens will be told to take screen breaks on Instagram and Facebook, and parents will be able to",
-      "url": "https://www.bbc.co.uk/news/articles/cjzx9lrrnwl1o?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "Teens will be told to take screen breaks on Instagram and Facebook, and parents will be able to partly control their feeds, in new settings introduced by Meta in the US on Wednesday.",
-          "zh": ""
-        },
-        {
-          "en": "In addition to new reminders to stop scrolling, parents can now require their child's social media feed shows posts in chronological order, rather than having it determined by an algorithm.",
-          "zh": ""
-        },
-        {
-          "en": "The changes make up the first phrase of measures aimed at curbing teen use of Meta's platforms as part of a historic $18bn (Â£13.3bn) settlement reached with most US states in August.",
-          "zh": ""
-        },
-        {
-          "en": "Under the agreement, the company has until February to implement default daily time limits for young users.",
-          "zh": ""
-        },
-        {
-          "en": "Meta is also set to introduce night-time and school restrictions for teen users in the coming months.",
-          "zh": ""
-        },
-        {
-          "en": "For months, the social media giant has been engaged in a public campaign to convince competitors TikTok, YouTube and Snapchat to implement similar time limits.",
-          "zh": ""
-        },
-        {
-          "en": "This has even included purchasing advertisements aimed at pressuring other social media companies to follow suit.",
-          "zh": ""
-        },
-        {
-          "en": "\"While us agreeing to roll out these protections on our own apps is a good step for teen safety, what we really need is for our peer companies to adopt the same protections,\" said Ethan Davis, Vice President and Deputy General Counsel, in an interview with the BBC.",
-          "zh": ""
-        }
-      ]
     }
   ],
   "firstSeen": {
@@ -575,6 +667,9 @@
     "bbc-c91c560d": "2026-12-07",
     "bbc-6ac82e59": "2026-12-25",
     "bbc-b46ab41f": "2026-12-25",
-    "bbc-06d7cab0": "2026-12-25"
+    "bbc-06d7cab0": "2026-12-25",
+    "bbc-ebaf11b5": "2026-12-26",
+    "bbc-92fe5c30": "2026-12-26",
+    "bbc-bd6770ee": "2026-12-26"
   }
 }
