@@ -1,6 +1,144 @@
 {
-  "updatedAt": "2026-12-27 02:10 UTC",
+  "updatedAt": "2026-12-28 02:35 UTC",
   "articles": [
+    {
+      "id": "bbc-9e6c0f3e",
+      "source": "BBC Learning English",
+      "category": "BBC World · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-28",
+      "readTime": "2 分钟",
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "titleZh": "",
+      "summary": "US President Donald Trump has said he will not sign a bill that would put tighter limits on AI ",
+      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "US President Donald Trump has said he will not sign a bill that would put tighter limits on AI chip exports, calling it \"not necessary\" and arguing that it would do \"serious damage\" to the US-China relationship.",
+          "zh": ""
+        },
+        {
+          "en": "He added that he would allow the legislation to move forward without his signature.",
+          "zh": ""
+        },
+        {
+          "en": "Trump's Sunday announcement marks a reversal from his position earlier this week, when he said he would sign the legislation Congress passed in December.",
+          "zh": ""
+        },
+        {
+          "en": "The Export Controls Modernization Act was passed unanimously by Congress, with lawmakers saying it would help protect national security and the US technology sector.",
+          "zh": ""
+        },
+        {
+          "en": "The legislation consolidates five separate bills into one aimed at restricting the sale of semiconductor chip manufacturing equipment to China and other countries considered American adversaries.",
+          "zh": ""
+        },
+        {
+          "en": "It also asks allies to match US action and limit their own exports.",
+          "zh": ""
+        },
+        {
+          "en": "The legislation has been criticised by China as \"egregious in nature\", with Beijing warning that it would lead to \"massive disruption and chaos in international supply chains\".",
+          "zh": ""
+        },
+        {
+          "en": "China added that it \"will resolutely take countermeasures\" to protect its interests.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-94649a8b",
+      "source": "BBC Learning English",
+      "category": "BBC Science & Environment · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-28",
+      "readTime": "2 分钟",
+      "title": "US northeast braces for another powerful winter storm",
+      "titleZh": "",
+      "summary": "The latest storm comes as the region recovers from an earlier weather system that flooded roads",
+      "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "The latest storm comes as the region recovers from an earlier weather system that flooded roads and grounded flights on Christmas Day.",
+          "zh": ""
+        },
+        {
+          "en": "A powerful storm is forecast to hit the northeastern regions of the US and Canada late on Sunday, potentially bringing more headaches to busy holiday travel.",
+          "zh": ""
+        },
+        {
+          "en": "A nor'easter is expected to pelt the Atlantic coast from North Carolina to Maine with snow and rain, along with winds of up to 60mph (96 km/h) that could knock down power lines.",
+          "zh": ""
+        },
+        {
+          "en": "More than 60 million people are under flood alerts, which have been issued for the region's most populated cities, including New York and Washington DC, due to potential excessive rainfall.",
+          "zh": ""
+        },
+        {
+          "en": "Another million people are under a winter storm watch or warning in parts of the interior Northeast and Virginia.",
+          "zh": ""
+        },
+        {
+          "en": "The storm is expected to continue into Monday and Tuesday as it moves north through New England.",
+          "zh": ""
+        },
+        {
+          "en": "In a notice published on Sunday morning, the National Weather Service (NWS) said it expects conditions to \"deteriorate very rapidly\" in the evening near the mid-Atlantic coast.",
+          "zh": ""
+        },
+        {
+          "en": "It added that the storm had the potential to \"explosively intensify\" into a \"bomb cyclone\" - a term used to describe cold weather storms that strengthen unusually rapidly.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-42b66c28",
+      "source": "BBC Learning English",
+      "category": "BBC Technology · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-28",
+      "readTime": "2 分钟",
+      "title": "Indian courts have more than 50 million pending cases - can AI help?",
+      "titleZh": "",
+      "summary": "For millions of litigants in India, a lifetime of waiting for justice isn't that uncommon.",
+      "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "For millions of litigants in India, a lifetime of waiting for justice isn't that uncommon.",
+          "zh": ""
+        },
+        {
+          "en": "The country's overburdened courts have more than 50 million pending cases that could take human judges an estimated 300 years to work through at the current pace. Moreover, the delays have a massive cost - more than three out of every four prisoners are still awaiting trial so are languishing in jails despite not yet being convicted in court.",
+          "zh": ""
+        },
+        {
+          "en": "The crisis is a result of many factors - a crippling shortage of judges, endless case adjournments and glaring administrative inefficiencies.",
+          "zh": ""
+        },
+        {
+          "en": "Substituting judges may be hard, but could artificial intelligence be used to automate mountains of paperwork and bring more efficiency to India's courts? That's the challenge that a handful of government-funded and private start-ups have begun to explore.",
+          "zh": ""
+        },
+        {
+          "en": "In 2023, backed by the University of Oxford and the Massachusetts Institute of Technology (MIT), Utkarsh Saxena, a lawyer, and Arghya Bhattacharya, a data scientist, co-founded Adalat AI (Adalat means court in Hindi) to address case backlogs in Indian courts.",
+          "zh": ""
+        },
+        {
+          "en": "They built what they call an \"end-to-end justice tech stack\" automating transcription, digitising court records and streamlining one clerical pain point after another.",
+          "zh": ""
+        },
+        {
+          "en": "Within three years of its launch, one in four Indian courts have begun to use different versions of Adalat AI's solutions.",
+          "zh": ""
+        },
+        {
+          "en": "\"In terms of scale, we are now in 12 states, covering almost 6,500 courtrooms, which is more than 25% of India's judiciary,\" Saxena told the BBC.",
+          "zh": ""
+        }
+      ]
+    },
     {
       "id": "bbc-0e82ace4",
       "source": "BBC Learning English",
@@ -717,6 +855,9 @@
     "bbc-ebaf11b5": "2026-12-26",
     "bbc-92fe5c30": "2026-12-26",
     "bbc-bd6770ee": "2026-12-26",
-    "bbc-0e82ace4": "2026-12-27"
+    "bbc-0e82ace4": "2026-12-27",
+    "bbc-9e6c0f3e": "2026-12-28",
+    "bbc-94649a8b": "2026-12-28",
+    "bbc-42b66c28": "2026-12-28"
   }
 }
