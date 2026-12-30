@@ -1,6 +1,144 @@
 {
-  "updatedAt": "2026-12-29 04:31 UTC",
+  "updatedAt": "2026-12-30 03:12 UTC",
   "articles": [
+    {
+      "id": "bbc-998c455c",
+      "source": "BBC Learning English",
+      "category": "BBC World · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-30",
+      "readTime": "2 分钟",
+      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+      "titleZh": "",
+      "summary": "US strike on Cuba violated international law, UN secretary general says",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "US strike on Cuba violated international law, UN secretary general says",
+          "zh": ""
+        },
+        {
+          "en": "The US has insisted that Cuba poses a \"growing offensive military threat\" after facing fierce criticism at the United Nations from world powers, which urged it to hold off from further strikes against the Caribbean nation.",
+          "zh": ""
+        },
+        {
+          "en": "Russia told an emergency UN Security Council meeting there \"can be no justification\" for what it called an \"entirely unprovoked and unlawful\" strike on a Havana shipyard on Monday.",
+          "zh": ""
+        },
+        {
+          "en": "China also condemned the attack, saying Cuba had just cause to safeguard its independence.",
+          "zh": ""
+        },
+        {
+          "en": "But US envoy Mike Waltz said the strikes were intended to protect US territory and international shipping lanes and that it would not allow Cuba to develop \"one-way suicide drones...right off our shores\".",
+          "zh": ""
+        },
+        {
+          "en": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
+          "zh": ""
+        },
+        {
+          "en": "Trump chose a limited strike on Cuba - but what comes next is unclear",
+          "zh": ""
+        },
+        {
+          "en": "On Monday, President Donald Trump announced that US forces had launched \"a precision strike\" on a shipyard in Havana, accusing Cuba of \"covertly building, developing and testing\" weapons at the site that could threaten the United States and its interests.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-697e4b2e",
+      "source": "BBC Learning English",
+      "category": "BBC Science & Environment · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-30",
+      "readTime": "2 分钟",
+      "title": "Four dead after storms in US northeast as West Coast braces for severe weather",
+      "titleZh": "",
+      "summary": "Watch: Powerful storms slam US from coast to coast",
+      "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "Watch: Powerful storms slam US from coast to coast",
+          "zh": ""
+        },
+        {
+          "en": "At least four people have died after a powerful nor'easter intensified into a bomb cyclone, pummelling the US East Coast with wind, rain and snow.",
+          "zh": ""
+        },
+        {
+          "en": "In Virginia and West Virginia, three people were killed by falling trees. A fourth person died near New York City after a tree fell on a vehicle, causing a crash.",
+          "zh": ""
+        },
+        {
+          "en": "The weather left 600,000 temporarily without power - a number that has dropped as the storm weakened through Tuesday - and had millions under adverse weather warnings.",
+          "zh": ""
+        },
+        {
+          "en": "The US West Coast was gearing up its own storms, with the National Weather Service (NWS) warning of relentless rain and snow that will impact the region for days - including during celebrations for the new year.",
+          "zh": ""
+        },
+        {
+          "en": "In Virginia, one of the worst-hit states, Governor Abigail Spanberger declared a state of emergency over the snowfall, dangerous cold and prolonged power outages.",
+          "zh": ""
+        },
+        {
+          "en": "Nearly 100,000 customers in the state were still without power as of Tuesday night, according to PowerOutage.us. Some parts of Virginia and West Virginia recorded more than 2ft (61cm) of snow, leaving travellers stranded on dangerous roads.",
+          "zh": ""
+        },
+        {
+          "en": "Several major highways in West Virginia shuttered when the storm hit, dumping feet of snow, which led to long traffic delays.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-8c9e3d37",
+      "source": "BBC Learning English",
+      "category": "BBC Technology · 自动同步",
+      "level": "B1-B2",
+      "date": "2026-12-30",
+      "readTime": "2 分钟",
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "titleZh": "",
+      "summary": "Google said on Tuesday that hackers have stolen copies of the code behind two of its cutting-ed",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "Google said on Tuesday that hackers have stolen copies of the code behind two of its cutting-edge artificial intelligence (AI) models after a cyber-security breach over Christmas.",
+          "zh": ""
+        },
+        {
+          "en": "The tech giant says a hacker broke into a testing platform to obtain the codes of one of its latest AI systems called Gemini 4 Hydrogen and its most advanced model Gemini 4 Carbon.",
+          "zh": ""
+        },
+        {
+          "en": "Google says it is working with the Federal Bureau of Investigation (FBI) to \"investigate the incident and identify the attacker\". The FBI declined to comment.",
+          "zh": ""
+        },
+        {
+          "en": "The latest breach adds to a recent wave of cyber-attacks around the world that have been linked to the rise of sophisticated new AI systems that can carry out huge hacking campaigns.",
+          "zh": ""
+        },
+        {
+          "en": "The firm experienced a \"cyber intrusion\" on 24 and 25 December into a digital testing environment hosting its Gemini models, Google's Vice President of Security Engineering Heather Adkins and Google Cloud's information security chief Chris Betz said in a blog post.",
+          "zh": ""
+        },
+        {
+          "en": "The two models that had their codes stolen were released in November, though the codes were kept secret by Google, which is part of technology group Alphabet.",
+          "zh": ""
+        },
+        {
+          "en": "They specialise in carrying out autonomous tasks on behalf of users, with Carbon the more advanced of the two.",
+          "zh": ""
+        },
+        {
+          "en": "The incident is believed to be the first publicly disclosed attack where code has been stolen from a major AI company, Paul Spain, chief executive of Gorilla Cyber Security, told the BBC.",
+          "zh": ""
+        }
+      ]
+    },
     {
       "id": "bbc-2c969fbc",
       "source": "BBC Learning English",
@@ -920,98 +1058,6 @@
           "zh": ""
         }
       ]
-    },
-    {
-      "id": "bbc-6ab49ac5",
-      "source": "BBC Learning English",
-      "category": "BBC Learning / Education · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-23",
-      "readTime": "2 分钟",
-      "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines",
-      "titleZh": "",
-      "summary": "The High Court has dismissed a legal challenge from Meta over how much Ofcom can fine tech firm",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "The High Court has dismissed a legal challenge from Meta over how much Ofcom can fine tech firms for non-compliance with the Online Safety Act (OSA).",
-          "zh": ""
-        },
-        {
-          "en": "Companies found to have breached the UK's safety rules can face fines of up to 10% of their global turnover or Â£18m, whichever is greater - something Meta argued to be \"disproportionate\".",
-          "zh": ""
-        },
-        {
-          "en": "But High Court judges handed down a ruling in Ofcom's favour on Friday, concluding it was within the regulator's powers to issue such a fine and recover costs of running its regime through fees based on a firm's worldwide revenue.",
-          "zh": ""
-        },
-        {
-          "en": "A Meta spokesperson said the company was \"disappointed by the outcome\".",
-          "zh": ""
-        },
-        {
-          "en": "\"This was a narrow legal challenge about the rules for how Ofcom can set fees and potential penalties under the Online Safety Act, reflecting concerns shared by others in the tech industry,\" they said.",
-          "zh": ""
-        },
-        {
-          "en": "\"We look forward to continuing to work constructively with Ofcom as it implements the Act.\"",
-          "zh": ""
-        },
-        {
-          "en": "A Meta spokesperson told the BBC in September the company believed fees and penalties \"should be based on the services being regulated in the countries they're being regulated in\" rather than being based on worldwide revenue.",
-          "zh": ""
-        },
-        {
-          "en": "\"This would still allow Ofcom to impose the largest fines in UK corporate history,\" they said.",
-          "zh": ""
-        }
-      ]
-    },
-    {
-      "id": "bbc-be523422",
-      "source": "BBC Learning English",
-      "category": "BBC Learning / Education · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-23",
-      "readTime": "2 分钟",
-      "title": "TikTok fined â¬1.9bn and told to stop 'addictive features'",
-      "titleZh": "",
-      "summary": "TikTok has been fined â¬1.91bn (Â£1.6bn) and told to remove \"addictive features\" such as infin",
-      "url": "https://www.bbc.co.uk/news/articles/cqe8770kw60go?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "TikTok has been fined â¬1.91bn (Â£1.6bn) and told to remove \"addictive features\" such as infinite scroll on its platform in the European Union (EU).",
-          "zh": ""
-        },
-        {
-          "en": "In handing down its biggest fine to date under its laws regulating tech companies, European Commission said the Chinese-owned company had failed to address risks relating to the harm of users.",
-          "zh": ""
-        },
-        {
-          "en": "Henna Virkkunen, one of the commissioners responsible for technology, said TikTok \"functions like a slot machine, that even minors can access 24/7\".",
-          "zh": ""
-        },
-        {
-          "en": "The social media platform said it strongly disagreed with the decision and would be appealing.",
-          "zh": ""
-        },
-        {
-          "en": "A TikTok spokesperson told the BBC that the Commission \"chose to disregard\" proposals it had put forward, adding the decision was not based on \"objective evidence\".",
-          "zh": ""
-        },
-        {
-          "en": "In a post on its website , external , it called it \"a political decision to walk away without meaningful engagement on our proposals, despite publicly stating they would carefully review them only last week\".",
-          "zh": ""
-        },
-        {
-          "en": "The platform, which has 189 million users in the EU, said the fine should not have been imposed.",
-          "zh": ""
-        },
-        {
-          "en": "But the Commission said TikTok failed to put in measures mitigating risks related to addictive design.",
-          "zh": ""
-        }
-      ]
     }
   ],
   "firstSeen": {
@@ -1046,6 +1092,9 @@
     "bbc-2c969fbc": "2026-12-29",
     "bbc-d4d7883a": "2026-12-29",
     "bbc-43915ebd": "2026-12-29",
-    "bbc-6af540f1": "2026-12-29"
+    "bbc-6af540f1": "2026-12-29",
+    "bbc-998c455c": "2026-12-30",
+    "bbc-697e4b2e": "2026-12-30",
+    "bbc-8c9e3d37": "2026-12-30"
   }
 }
