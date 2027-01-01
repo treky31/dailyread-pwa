@@ -1,6 +1,144 @@
 {
-  "updatedAt": "2026-12-31 03:18 UTC",
+  "updatedAt": "2027-01-01 03:27 UTC",
   "articles": [
+    {
+      "id": "bbc-84bb17cc",
+      "source": "BBC Learning English",
+      "category": "BBC World · 自动同步",
+      "level": "B1-B2",
+      "date": "2027-01-01",
+      "readTime": "2 分钟",
+      "title": "At least 60 dead after avalanche buries Kashmir village",
+      "titleZh": "",
+      "summary": "The Indian Air Force posted this picture online showing rescue operations in the Gurez and Sona",
+      "url": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "The Indian Air Force posted this picture online showing rescue operations in the Gurez and Sonarwein areas",
+          "zh": ""
+        },
+        {
+          "en": "At least 60 people have been killed by a massive avalanche that struck a remote village in Indian-administered Kashmir in recent days, reports say.",
+          "zh": ""
+        },
+        {
+          "en": "Federal minister Jitendra Singh put the death toll at 65, adding that the recovery of bodies \"is proving difficult\" because of extreme weather conditions.",
+          "zh": ""
+        },
+        {
+          "en": "The avalanche buried a number of homes in GG Sheikh village in the scenic Gurez valley, a popular tourist destination close to the Line of Control separating Indian- and Pakistan-administered Kashmir.",
+          "zh": ""
+        },
+        {
+          "en": "Roads have been blocked and heavy snowfall is preventing helicopters from landing, while the Himalayas is expected to receive more snowfall in the coming days. One child has been found alive so far.",
+          "zh": ""
+        },
+        {
+          "en": "\"The moment weather improves, the authorities are also preparing to shift other inhabitants of the area to safer places in view of the bad weather forecast over the next few days,\" Singh said in an X post on Thursday night.",
+          "zh": ""
+        },
+        {
+          "en": "The military and the National Disaster Response Force have been coordinating rescue efforts.",
+          "zh": ""
+        },
+        {
+          "en": "Police said efforts were under way to move the injured to a helipad in Usangam so they could be flown to Bandipora for treatment.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-ff9dff22",
+      "source": "BBC Learning English",
+      "category": "BBC Science & Environment · 自动同步",
+      "level": "B1-B2",
+      "date": "2027-01-01",
+      "readTime": "2 分钟",
+      "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
+      "titleZh": "",
+      "summary": "A caravan was destroyed after the tornado hit Altadena",
+      "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "A caravan was destroyed after the tornado hit Altadena",
+          "zh": ""
+        },
+        {
+          "en": "A tornado has ripped through the Los Angeles area as a powerful storm continued to ramp up strength on New Year's Eve.",
+          "zh": ""
+        },
+        {
+          "en": "The \"significant\" weather system began on Wednesday however the worst impact is expected overnight as people celebrate the new year, the National Weather Service (NWS) told the BBC.",
+          "zh": ""
+        },
+        {
+          "en": "The storm has already prompted evacuations, flooded homes and businesses, as well as closed some roads and highways.",
+          "zh": ""
+        },
+        {
+          "en": "\"It's gathering its strength,\" said Andrew Rorke, a senior forecaster at the NWS's office in Oxnard, which serves the LA area.",
+          "zh": ""
+        },
+        {
+          "en": "\"Tomorrow is going to be a really wild weather day and the main force of the storm will move in,\" he added.",
+          "zh": ""
+        },
+        {
+          "en": "The NWS confirmed on Thursday that a tornado hit Altadena, a city roughly 15 miles (24 km) northeast of Los Angeles, at a speed of at least 75mph (120km/h).",
+          "zh": ""
+        },
+        {
+          "en": "Images shared online show downed trees being tossed along city streets, smashing into cars and pavements.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-24ba0c8e",
+      "source": "BBC Learning English",
+      "category": "BBC Technology · 自动同步",
+      "level": "B1-B2",
+      "date": "2027-01-01",
+      "readTime": "2 分钟",
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "titleZh": "",
+      "summary": "US President Donald Trump has signed legislation to ban Chinese cars from being sold in America",
+      "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "US President Donald Trump has signed legislation to ban Chinese cars from being sold in America until at least 2042, the White House has said.",
+          "zh": ""
+        },
+        {
+          "en": "It comes after lawmakers raised concerns about national security and jobs despite existing high tariffs on Chinese cars already effectively blocking its cars from the US market.",
+          "zh": ""
+        },
+        {
+          "en": "The measure, one of the most significant motor industry actions by Washington in decades, will allow the Commerce Department to extend the ban indefinitely.",
+          "zh": ""
+        },
+        {
+          "en": "Also on Wednesday, Trump signed a proclamation to impose tariffs on copper imports to the US. From 1 January imports of refined copper, including copper alloys, will be subject to tariffs of 15%, doubling to 30% a year later.",
+          "zh": ""
+        },
+        {
+          "en": "The bill targeting car imports, known as the Connected Vehicle Security Act and backed by both Republicans and Democrats, was passed by lawmakers on 17 December .",
+          "zh": ""
+        },
+        {
+          "en": "The legislation bans the import, manufacture and sale of Chinese motor vehicles and related technology. It also extends the prohibitions on Chinese heavy-duty trucks and buses to 2032.",
+          "zh": ""
+        },
+        {
+          "en": "The law also applies to cars from North Korea, Iran and Russia, though China's car industry is by far the largest.",
+          "zh": ""
+        },
+        {
+          "en": "The move risks increasing tensions between Washington and Beijing as both Trump and his Chinese counterpart Xi Jinping have made public expressions of cooperation between the world's two biggest economies in recent months.",
+          "zh": ""
+        }
+      ]
+    },
     {
       "id": "bbc-e55c98c9",
       "source": "BBC Learning English",
@@ -10,11 +148,11 @@
       "readTime": "2 分钟",
       "title": "Mums who pushed for online safety changes get New Year Honours",
       "titleZh": "",
-      "summary": "Ruth Moss has been awarded an MBE for her services to online safety for children after more tha",
+      "summary": "Kim Campbell outside Parliament, where her petition to ban social media for under-16s was debat",
       "url": "https://www.bbc.co.uk/news/articles/c6qxx0z7x84xo?at_medium=RSS&at_campaign=rss",
       "paragraphs": [
         {
-          "en": "Ruth Moss has been awarded an MBE for her services to online safety for children after more than a decade of campaigning",
+          "en": "Kim Campbell outside Parliament, where her petition to ban social media for under-16s was debated in 2025",
           "zh": ""
         },
         {
@@ -828,144 +966,6 @@
           "zh": ""
         }
       ]
-    },
-    {
-      "id": "bbc-6ac82e59",
-      "source": "BBC Learning English",
-      "category": "BBC World · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-25",
-      "readTime": "2 分钟",
-      "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
-      "titleZh": "",
-      "summary": "'The silence frightens us': Ceasefire calm unsettles residents of front-line Ukrainian city",
-      "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "'The silence frightens us': Ceasefire calm unsettles residents of front-line Ukrainian city",
-          "zh": ""
-        },
-        {
-          "en": "The leaders of Ukraine and Russia say the current 48-hour Christmas ceasefire appears to be holding despite reports of some violations, as Kyiv and key European allies called for it to be extended across the festive period.",
-          "zh": ""
-        },
-        {
-          "en": "Ukrainian President Volodymyr Zelensky said there had been no major aerial attacks and the front line was mostly calm but there were \"dead and injured\" from smaller drone attacks, shelling and gunfire.",
-          "zh": ""
-        },
-        {
-          "en": "Russian President Vladimir Putin said there were \"some minor violations, but they are of no significant consequence\".",
-          "zh": ""
-        },
-        {
-          "en": "The three short ceasefires, timed to coincide with Christmas on 25 December, New year's Eve and Day and the Orthodox Christmas on 7 January, were brokered by the US earlier this month.",
-          "zh": ""
-        },
-        {
-          "en": "In an interview, the Russian president said: \"There are no artillery strikes, missile attacks, or airstrikes being carried out - neither deep into Russian territory nor deep into Ukrainian territory.\"",
-          "zh": ""
-        },
-        {
-          "en": "The current ceasefire began at 21:00 GMT on Wednesday. In a social media post, Zelensky thanked the US for the ceasefire agreement \"that makes a period of silence possible over Christmas and the New Year holidays\".",
-          "zh": ""
-        },
-        {
-          "en": "The UK, France, Germany, Italy, Poland and the European Commission called for a \"full and continuous ceasefire, on land, in the sky and at sea\" between the Christmases.",
-          "zh": ""
-        }
-      ]
-    },
-    {
-      "id": "bbc-b46ab41f",
-      "source": "BBC Learning English",
-      "category": "BBC Science & Environment · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-25",
-      "readTime": "2 分钟",
-      "title": "Christmas Eve storm bring flight chaos and flood warnings to US",
-      "titleZh": "",
-      "summary": "Streets flood in the Howard Beach neighbourhood of New York City.",
-      "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "Streets flood in the Howard Beach neighbourhood of New York City.",
-          "zh": ""
-        },
-        {
-          "en": "Winter storms across the US are wreaking havoc on holiday travel as thousands of travellers face delays, cancellations, and ground stops due to inclement weather.",
-          "zh": ""
-        },
-        {
-          "en": "More than 1,200 flights within, into, or out of the US were cancelled on Thursday and more than 6,800 were delayed, according to the aviation tracking service FlightAware.",
-          "zh": ""
-        },
-        {
-          "en": "Some of the busiest airports on the East Coast, including John F Kennedy International Airport in New York and Newark Liberty International in New Jersey, had ground stops due to high winds.",
-          "zh": ""
-        },
-        {
-          "en": "The National Weather Service (NWS) also issued flood advisories for parts of the eastern US, and drivers faced flooded streets in parts of Connecticut on Thursday afternoon.",
-          "zh": ""
-        },
-        {
-          "en": "US storms continue to bring Christmas travel disruption",
-          "zh": ""
-        },
-        {
-          "en": "The NWS issued a flash flood warning for southwestern Connecticut, as well as coastal parts of the state.",
-          "zh": ""
-        },
-        {
-          "en": "About 185,000 customers across the US had lost power as of 20:00 EST (01:00 GMT), according to Poweroutage.us. More than 39,000 customers in Connecticut were experiencing outages along with almost 29,000 in Maine and 12,000 in New York state.",
-          "zh": ""
-        }
-      ]
-    },
-    {
-      "id": "bbc-06d7cab0",
-      "source": "BBC Learning English",
-      "category": "BBC Technology · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-25",
-      "readTime": "2 分钟",
-      "title": "Sale of Meta smart glasses banned in Netherlands",
-      "titleZh": "",
-      "summary": "Meta must immediately stop selling its smart glasses in the Netherlands, a court has ruled.",
-      "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "Meta must immediately stop selling its smart glasses in the Netherlands, a court has ruled.",
-          "zh": ""
-        },
-        {
-          "en": "The tech giant was \"responsible for offering the glasses without sufficiently effective safeguards to protect the privacy of others,\" Amsterdam District Court said.",
-          "zh": ""
-        },
-        {
-          "en": "The AI-powered glasses, which have a camera in them, have been at the centre of privacy concerns from consumer groups around the world, but this is one of the toughest restrictions imposed on the product yet.",
-          "zh": ""
-        },
-        {
-          "en": "Meta said it would appeal the interim decision, which it said was \"based on an incorrect assessment of how our products and privacy protections work\".",
-          "zh": ""
-        },
-        {
-          "en": "The ruling also bans Meta from using videos of people who live in the Netherlands to train AI.",
-          "zh": ""
-        },
-        {
-          "en": "In a statement, Meta added: \"Our glasses were built with privacy safeguards that go way beyond what any smartphone offers and comply with applicable regulations, including GDPR.\"",
-          "zh": ""
-        },
-        {
-          "en": "GDPR is the privacy law which governs how companies can use people's data in the EU.",
-          "zh": ""
-        },
-        {
-          "en": "The case was brought to the court by consumer association Consumentenbond and rights groups Offlimits and The Firewall.",
-          "zh": ""
-        }
-      ]
     }
   ],
   "firstSeen": {
@@ -1007,6 +1007,9 @@
     "bbc-e55c98c9": "2026-12-31",
     "bbc-55aab909": "2026-12-31",
     "bbc-f54619c8": "2026-12-31",
-    "bbc-372dd128": "2026-12-31"
+    "bbc-372dd128": "2026-12-31",
+    "bbc-84bb17cc": "2027-01-01",
+    "bbc-ff9dff22": "2027-01-01",
+    "bbc-24ba0c8e": "2027-01-01"
   }
 }
