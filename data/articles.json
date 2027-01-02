@@ -1,6 +1,144 @@
 {
-  "updatedAt": "2027-01-01 03:27 UTC",
+  "updatedAt": "2027-01-02 03:01 UTC",
   "articles": [
+    {
+      "id": "bbc-e9f64e7e",
+      "source": "BBC Learning English",
+      "category": "BBC World · 自动同步",
+      "level": "B1-B2",
+      "date": "2027-01-02",
+      "readTime": "2 分钟",
+      "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+      "titleZh": "",
+      "summary": "The Indian army, along with the police and local administration, are carrying out rescue operat",
+      "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "The Indian army, along with the police and local administration, are carrying out rescue operations",
+          "zh": ""
+        },
+        {
+          "en": "Villagers spent four days searching through the snow as news of the avalanche that killed dozens in Indian-administered Kashmir failed to reach the outside world, locals who were first to reach the scene have told the BBC.",
+          "zh": ""
+        },
+        {
+          "en": "They say the avalanche struck on 27 December, but poor connectivity and blocked roads prevented news of the disaster from spreading.",
+          "zh": ""
+        },
+        {
+          "en": "Just before dawn on that day Abdul Qayoom woke up to what he thought was an earthquake. The 40-year-old rushed to the window and saw a huge mass of snow and ice rushing down the mountainside towards his village of Hussangam, in the picturesque Gurez Valley, close to the Line of Control that divides Indian- and Pakistan-administered Kashmir.",
+          "zh": ""
+        },
+        {
+          "en": "An avalanche had struck. Qayoom waited for the snow to settle before stepping outside. He was relieved to find that his village had largely escaped the worst of it. But just 3km away, the neighbouring GG Sheikh village took its full force .",
+          "zh": ""
+        },
+        {
+          "en": "Police said on Friday evening that 72 people had been killed in various avalanches across the region, including 47 in GG Sheikh. Ten people are still missing.",
+          "zh": ""
+        },
+        {
+          "en": "Qayoom â who works with the local health department and is currently posted in Hussangam â joined other locals making their way there to help.",
+          "zh": ""
+        },
+        {
+          "en": "Gurez valley, where GG Sheikh is located, is known for its traditional wood houses - seen here covered in snow",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-e85e6541",
+      "source": "BBC Learning English",
+      "category": "BBC Science & Environment · 自动同步",
+      "level": "B1-B2",
+      "date": "2027-01-02",
+      "readTime": "2 分钟",
+      "title": "Another solar eclipse? Five celestial highlights to look forward to in 2027",
+      "titleZh": "",
+      "summary": "One of the astronomical highlights of 2026 was August's solar eclipse, with another set to take",
+      "url": "https://www.bbc.co.uk/weather/articles/cj7520xvewpwo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "One of the astronomical highlights of 2026 was August's solar eclipse, with another set to take place in August 2027",
+          "zh": ""
+        },
+        {
+          "en": "From a remarkable solar eclipse to summer shooting stars, there will be plenty of reasons to look skywards in 2027.",
+          "zh": ""
+        },
+        {
+          "en": "One of the biggest astronomical events of the year will take place in August when a total solar eclipse plunges parts of southern Europe and northern Africa into darkness, with a partial eclipse visible across the UK.",
+          "zh": ""
+        },
+        {
+          "en": "Other noteworthy events include a full Moon that appears particularly low in the sky and a lunar occultation, when the Moon passes in front of one of the best-known star clusters.",
+          "zh": ""
+        },
+        {
+          "en": "Clear skies will be key to seeing many of these celestial events, so keep an eye on your local BBC forecast to check the weather nearer the time.",
+          "zh": ""
+        },
+        {
+          "en": "Mid-February will see the first eclipse of the year - a penumbral lunar eclipse",
+          "zh": ""
+        },
+        {
+          "en": "The first eclipse visible from the UK in 2027 will take place on the night of 20 February.",
+          "zh": ""
+        },
+        {
+          "en": "This will be a penumbral lunar eclipse, which occurs when the Moon passes through the outer, lighter part of Earth's shadow.",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "bbc-24ba0c8e",
+      "source": "BBC Learning English",
+      "category": "BBC Technology · 自动同步",
+      "level": "B1-B2",
+      "date": "2027-01-01",
+      "readTime": "2 分钟",
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "titleZh": "",
+      "summary": "US President Donald Trump has signed legislation to ban Chinese cars from being sold in America",
+      "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "en": "US President Donald Trump has signed legislation to ban Chinese cars from being sold in America until at least 2042, the White House has said.",
+          "zh": ""
+        },
+        {
+          "en": "It comes after lawmakers raised concerns about national security and jobs despite existing high tariffs on Chinese cars already effectively blocking its cars from the US market.",
+          "zh": ""
+        },
+        {
+          "en": "The measure, one of the most significant motor industry actions by Washington in decades, will allow the Commerce Department to extend the ban indefinitely.",
+          "zh": ""
+        },
+        {
+          "en": "Also on Wednesday, Trump signed a proclamation to impose tariffs on copper imports to the US. From 1 January imports of refined copper, including copper alloys, will be subject to tariffs of 15%, doubling to 30% a year later.",
+          "zh": ""
+        },
+        {
+          "en": "The bill targeting car imports, known as the Connected Vehicle Security Act and backed by both Republicans and Democrats, was passed by lawmakers on 17 December .",
+          "zh": ""
+        },
+        {
+          "en": "The legislation bans the import, manufacture and sale of Chinese motor vehicles and related technology. It also extends the prohibitions on Chinese heavy-duty trucks and buses to 2032.",
+          "zh": ""
+        },
+        {
+          "en": "The law also applies to cars from North Korea, Iran and Russia, though China's car industry is by far the largest.",
+          "zh": ""
+        },
+        {
+          "en": "The move risks increasing tensions between Washington and Beijing as both Trump and his Chinese counterpart Xi Jinping have made public expressions of cooperation between the world's two biggest economies in recent months.",
+          "zh": ""
+        }
+      ]
+    },
     {
       "id": "bbc-84bb17cc",
       "source": "BBC Learning English",
@@ -89,52 +227,6 @@
         },
         {
           "en": "Images shared online show downed trees being tossed along city streets, smashing into cars and pavements.",
-          "zh": ""
-        }
-      ]
-    },
-    {
-      "id": "bbc-24ba0c8e",
-      "source": "BBC Learning English",
-      "category": "BBC Technology · 自动同步",
-      "level": "B1-B2",
-      "date": "2027-01-01",
-      "readTime": "2 分钟",
-      "title": "Trump signs legislation to ban Chinese cars from US market",
-      "titleZh": "",
-      "summary": "US President Donald Trump has signed legislation to ban Chinese cars from being sold in America",
-      "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "US President Donald Trump has signed legislation to ban Chinese cars from being sold in America until at least 2042, the White House has said.",
-          "zh": ""
-        },
-        {
-          "en": "It comes after lawmakers raised concerns about national security and jobs despite existing high tariffs on Chinese cars already effectively blocking its cars from the US market.",
-          "zh": ""
-        },
-        {
-          "en": "The measure, one of the most significant motor industry actions by Washington in decades, will allow the Commerce Department to extend the ban indefinitely.",
-          "zh": ""
-        },
-        {
-          "en": "Also on Wednesday, Trump signed a proclamation to impose tariffs on copper imports to the US. From 1 January imports of refined copper, including copper alloys, will be subject to tariffs of 15%, doubling to 30% a year later.",
-          "zh": ""
-        },
-        {
-          "en": "The bill targeting car imports, known as the Connected Vehicle Security Act and backed by both Republicans and Democrats, was passed by lawmakers on 17 December .",
-          "zh": ""
-        },
-        {
-          "en": "The legislation bans the import, manufacture and sale of Chinese motor vehicles and related technology. It also extends the prohibitions on Chinese heavy-duty trucks and buses to 2032.",
-          "zh": ""
-        },
-        {
-          "en": "The law also applies to cars from North Korea, Iran and Russia, though China's car industry is by far the largest.",
-          "zh": ""
-        },
-        {
-          "en": "The move risks increasing tensions between Washington and Beijing as both Trump and his Chinese counterpart Xi Jinping have made public expressions of cooperation between the world's two biggest economies in recent months.",
           "zh": ""
         }
       ]
@@ -828,144 +920,6 @@
           "zh": ""
         }
       ]
-    },
-    {
-      "id": "bbc-92fe5c30",
-      "source": "BBC Learning English",
-      "category": "BBC Science & Environment · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-26",
-      "readTime": "2 分钟",
-      "title": "US storm continues to disrupt holiday travel",
-      "titleZh": "",
-      "summary": "Parts of the US will see calmer weather into the weekend after a Christmas storm brought gusty ",
-      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "Parts of the US will see calmer weather into the weekend after a Christmas storm brought gusty winds, snow and rain, leading to cancelled and delayed flights",
-          "zh": ""
-        },
-        {
-          "en": "At one point on Christmas Day, some 200,000 customers, mainly on the East Coast, were without power, according to tracker PowerOutage. On Saturday, outages were concentrated mostly in Washington state.",
-          "zh": ""
-        },
-        {
-          "en": "More than 1,800 flights to or from the US had been delayed as of Saturday morning and some 685 were cancelled, according to flight tracker FlightAware.",
-          "zh": ""
-        },
-        {
-          "en": "The National Weather Service (NWS) on Saturday said the Great Lakes and eastern US would continue to be affected by cold air following the storms.",
-          "zh": ""
-        },
-        {
-          "en": "At midday on Friday, more than 100,000 customers in Maine were without power, along with 22,000 in Connecticut and 11,000 in New York.",
-          "zh": ""
-        },
-        {
-          "en": "On Christmas Eve, power companies Con Edison and PSEG said they brought in extra crews to respond to outages across New York and New Jersey.",
-          "zh": ""
-        },
-        {
-          "en": "The NWS said on Saturday that a fast-moving low-pressure system is expected to bring a period of showers and thunderstorms to southern states over the weekend.",
-          "zh": ""
-        },
-        {
-          "en": "The system could intensify on Sunday night, bringing heavy rain and high winds along the East Coast, and wintry precipitation to parts of the Northeast.",
-          "zh": ""
-        }
-      ]
-    },
-    {
-      "id": "bbc-bd6770ee",
-      "source": "BBC Learning English",
-      "category": "BBC Technology · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-26",
-      "readTime": "2 分钟",
-      "title": "German voice actors who fear being dubbed out of existence by AI",
-      "titleZh": "",
-      "summary": "The voices of Natascha Geisler (L), Claudia Urbschat-Mingues (C) and Patrick Winczewski (R) are",
-      "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "The voices of Natascha Geisler (L), Claudia Urbschat-Mingues (C) and Patrick Winczewski (R) are well known to German film and TV audiences",
-          "zh": ""
-        },
-        {
-          "en": "At the beginning of this year, hundreds of German dubbing actors stopped working for Netflix. The streaming giant had introduced new AI contracts and the actors feared that, if they were signed, their voices would eventually end up being replaced by an AI version of themselves.",
-          "zh": ""
-        },
-        {
-          "en": "In Germany, nearly all international movies, films and series are dubbed, so the role of the dubbing artist - or Synchronsprecher - is central to the audience's experience. Each foreign actor tends to have the same German voice throughout their career.",
-          "zh": ""
-        },
-        {
-          "en": "What amounted to a boycott at the start has since lost some of its impetus. Some voice actors struggled with the loss of work. Then, last month, German film and TV actors' union BFFS negotiated a new contract with Netflix to add further protection for them.",
-          "zh": ""
-        },
-        {
-          "en": "The deal did not include an option to object to AI being trained on recordings of their voices.",
-          "zh": ""
-        },
-        {
-          "en": "Netflix says its use of AI is in accordance with the law in the relevant territory.",
-          "zh": ""
-        },
-        {
-          "en": "That contract has divided Germany's dubbing community, and some of the country's most prominent voices have continued to oppose it and take on Netflix independently.",
-          "zh": ""
-        },
-        {
-          "en": "\"We don't just want our culture to be taken away,\" says Patrick Winczewski, the German voice actor for Hugh Grant and Tom Cruise, who continues to object to the Netflix contract.",
-          "zh": ""
-        }
-      ]
-    },
-    {
-      "id": "bbc-ebaf11b5",
-      "source": "BBC Learning English",
-      "category": "BBC World · 自动同步",
-      "level": "B1-B2",
-      "date": "2026-12-26",
-      "readTime": "2 分钟",
-      "title": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
-      "titleZh": "",
-      "summary": "Many residents of Kyiv have been sheltering overnight in the capital's underground metro statio",
-      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
-      "paragraphs": [
-        {
-          "en": "Many residents of Kyiv have been sheltering overnight in the capital's underground metro stations",
-          "zh": ""
-        },
-        {
-          "en": "Russia launched a ballistic missile attack on Ukraine a little over an hour after a two-day Christmas ceasefire between them expired on Friday night, Ukrainian authorities said.",
-          "zh": ""
-        },
-        {
-          "en": "\"Explosions in Kyiv,\" said Mayor Vitaly Klitschko. No casualties were initially reported.",
-          "zh": ""
-        },
-        {
-          "en": "The two sides had reported no major strikes during the ceasefire that ended at 21:01 GMT (23:01 Kyiv time) - although both accused the other of violations.",
-          "zh": ""
-        },
-        {
-          "en": "The truce was the first of three brokered by the US to cover Christmas, New Year and the Orthodox Christmas on 7 January. Kyiv and its allies called for a \"full and continuous\" truce but Moscow refused.",
-          "zh": ""
-        },
-        {
-          "en": "Finland also accused Russia of violating its airspace twice in the last week.",
-          "zh": ""
-        },
-        {
-          "en": "Russia launched a full-scale invasion of Ukraine in February 2022 and currently controls about 20% of Ukrainian territory.",
-          "zh": ""
-        },
-        {
-          "en": "The truce was the first of three which are meant to take effect over the next two weeks",
-          "zh": ""
-        }
-      ]
     }
   ],
   "firstSeen": {
@@ -1010,6 +964,8 @@
     "bbc-372dd128": "2026-12-31",
     "bbc-84bb17cc": "2027-01-01",
     "bbc-ff9dff22": "2027-01-01",
-    "bbc-24ba0c8e": "2027-01-01"
+    "bbc-24ba0c8e": "2027-01-01",
+    "bbc-e9f64e7e": "2027-01-02",
+    "bbc-e85e6541": "2027-01-02"
   }
 }
